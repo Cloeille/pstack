@@ -19,7 +19,7 @@ One orchestrator skill (`poteto-mode`) routes tasks to playbooks. Supporting ski
 | `pstack:swarm` | Parallel workers and aggregation. |
 | `pstack:unslop` | Clean AI writing patterns from prose. |
 | `pstack:deslop` | Clean AI code slop from diffs. |
-| `pstack:setup-pstack` | Configure the delegate model and reasoning budget. |
+| `pstack:setup-pstack` | Configure the delegate models and reasoning budget, with optional per-role model routes. |
 | `pstack:reframe` | Learn the expert words for what you're building, then get your description rewritten with them. |
 | `pstack:correct` | Fix the repo so a repeated agent mistake cannot recur: architecture, then types, lint and CI, then tests, docs last. |
 | `pstack:ketchup` | Plain-words catch-up on what changed in this chat, with every call waiting on you. |
@@ -93,7 +93,7 @@ Then in any chat session:
 | `/interrogate` | Adversaries break a change; only run-proven findings survive. |
 | `/swarm` | Fan out parallel workers. |
 | `/unslop` | Strip AI writing patterns from prose. |
-| `/setup-pstack` | Pick the delegate model and reasoning budget. |
+| `/setup-pstack` | Pick the delegate models and reasoning budget. |
 | `/reframe` | Learn the expert words for what you're building, with checked sources, and rewrite your description with them. |
 | `/correct` | Mine history for repeated agent mistakes and fix each in the repo, not in the prompt. |
 | `/ketchup` | Catch up on this chat in plain words, with every pending call listed. |

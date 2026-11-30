@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Hermes Agent plugin. No build, no deps, no tests. Pure markdown skills + a tiny Python loader.
+Hermes Agent plugin. The plugin loader has no build, no deps, and no tests: it is markdown skills plus a tiny Python loader. A few skills carry their own `scripts/` (TypeScript tooling copied from upstream) with their own `package.json`.
 
 ## Structure
 
@@ -10,13 +10,23 @@ __init__.py          # register(ctx), auto-registers every skill directory
 skills/
   poteto-mode/       # orchestrator - routes tasks to playbooks
     SKILL.md
-    playbooks/*.md   # 17 step-by-step procedures
-  how/SKILL.md       # codebase exploration
-  architect/SKILL.md # design before code
-  interrogate/SKILL.md # adversarial multi-reviewer
-  swarm/SKILL.md     # parallel fan-out
-  unslop/SKILL.md    # strip AI writing patterns
-  setup-pstack/SKILL.md # pick delegate model + reasoning budget
+    worker.md        # brief every delegate_task worker reads first
+    playbooks/*.md   # 23 step-by-step procedures
+  <name>/SKILL.md    # one directory per skill: how, architect, arena, interrogate,
+                     # swarm, unslop, deslop, setup-pstack, correct, ketchup,
+                     # ketchup-video, statechart, make-bot-ui, poteto-help, 20+
+                     # principle-* skills, and the rest
+  <name>/scripts/    # optional TypeScript tooling (statechart, show-me-your-work, poteto-mode)
+automations/
+  benny/             # dormant Hermes cron job pack for Slack issue reports (not registered)
+docs/
+  guide/             # 10-page guide plus images/
+  harness/           # claude-code.md: Hermes names mapped to Claude Code names
+assets/logo.png
+scripts/
+  check_refs.py      # links, skill refs, frontmatter, em dashes, Cursor leftovers
+  check_version.py   # plugin.yaml version bump
+  check_upstream.py  # every upstream file has a local counterpart
 ```
 
 ## Editing rules
@@ -25,8 +35,13 @@ skills/
 - **Cross-references** between skills use `pstack:<name>` (e.g. `pstack:how`, `pstack:architect`).
 - **Playbook references** use `skill_view(name='pstack:poteto-mode', file_path='playbooks/<name>.md')`.
 - **Hermes tools** to reference: `terminal`, `search_files`, `read_file`, `write_file`, `patch`, `delegate_task`, `web_search`, `web_extract`, `browser_navigate`. Use `delegate_task` for subagents, `session_search` for session history, and `cronjob` for scheduled runs.
+- **Skills may carry `scripts/`.** Those are TypeScript tooling copied from upstream, not prose. `check_refs.py` skips markdown under a skill's `scripts/`. Keep their `package.json` and tests with them.
 - **No em dashes** in any prose. Use periods or commas. This is an unslop rule that applies to the project itself.
 - **Every PR bumps `version` in `plugin.yaml`** (semver: patch for fixes and wording, minor for new skills or playbooks, major for breaking renames). Hermes only updates installed plugins when the version increases. CI runs `scripts/check_version.py` and fails the PR otherwise.
+
+## Upstream sync
+
+Every upstream pstack file must keep a local counterpart. Run `python3 scripts/check_upstream.py <upstream pstack dir>` on every sync and keep it green. Renames (for example `agents/poteto-agent.md` to `skills/poteto-mode/worker.md`) live in that script. Per-role model slugs and the `# defaults` rule migration are not ported, because Hermes runs one `delegation.model`.
 
 ## Adding a skill
 
@@ -39,11 +54,11 @@ skills/
 ## Adding a playbook
 
 1. Create `skills/poteto-mode/playbooks/<name>.md`.
-2. Add a row to the routing table in `skills/poteto-mode/SKILL.md`.
+2. Add a row to the routing table in `skills/poteto-mode/SKILL.md` and to the playbook list in `README.md`.
 
 ## What NOT to do
 
-- Don't add Python logic beyond the loader. Skills are markdown.
+- Don't add Python logic to the plugin beyond the loader. Skills are markdown. Skill `scripts/` are the one exception and stay inside their skill.
 - Don't add hooks or tools in `__init__.py`. This plugin registers skills only.
 - Don't reference Cursor-specific features (worktrees, /loop, cloud environment, sticky mode).
 - Don't write promotional or padded prose. Run unslop on yourself.

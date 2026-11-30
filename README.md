@@ -11,30 +11,52 @@ One orchestrator skill (`poteto-mode`) routes tasks to playbooks. Supporting ski
 | Skill | Purpose |
 |-------|---------|
 | `pstack:poteto-mode` | Orchestrator and playbook routing. |
+| `pstack:poteto-help` | Answers questions about pstack, picks the skill, hands you a prompt to send. Runs only when you ask. |
 | `pstack:how` | Codebase exploration. |
 | `pstack:architect` | Design types and module boundaries. |
+| `pstack:arena` | N parallel attempts at one brief, pick a base, graft the best parts. |
 | `pstack:interrogate` | Adversaries break a change; only run-proven findings survive. |
 | `pstack:swarm` | Parallel workers and aggregation. |
 | `pstack:unslop` | Clean AI writing patterns from prose. |
 | `pstack:deslop` | Clean AI code slop from diffs. |
 | `pstack:setup-pstack` | Configure the delegate model and reasoning budget. |
 | `pstack:reframe` | Learn the expert words for what you're building, then get your description rewritten with them. |
+| `pstack:correct` | Fix the repo so a repeated agent mistake cannot recur: architecture, then types, lint and CI, then tests, docs last. |
+| `pstack:ketchup` | Plain-words catch-up on what changed in this chat, with every call waiting on you. |
+| `pstack:ketchup-video` | The `ketchup` catch-up as a short subtitled slide video. |
+| `pstack:statechart` | Check a TLA+ model or Lean 4 proof and draw it as a Mermaid statechart for the person who owns the behavior. |
+| `pstack:make-bot-ui` | Build a page whose buttons wake a Grok Bot over a webhook routine. Needs the Grok Bot product, not Hermes. |
 | `pstack:automate-me`, `pstack:recall`, `pstack:reflect`, `pstack:show-me-your-work`, `pstack:why` | Personalization, history, reflection, evidence, and intent. |
-| `pstack:benchmark-checklist`, `pstack:blast-radius`, `pstack:bro`, `pstack:create-verification-skill`, `pstack:figure-it-out`, `pstack:maintain-verification-skill`, `pstack:no-comments`, `pstack:tdd`, `pstack:teach`, `pstack:technical-writing`, `pstack:typescript-best-practices` | Focused engineering workflows. |
-| `principle-*` (20 skills) | Engineering principles used by the orchestrator. |
-
+| `pstack:benchmark-checklist`, `pstack:blast-radius`, `pstack:bro`, `pstack:create-verification-skill`, `pstack:maintain-verification-skill`, `pstack:create-formal-verification-skill`, `pstack:maintain-formal-verification-skill`, `pstack:figure-it-out`, `pstack:in-your-own-words`, `pstack:sharpen`, `pstack:no-comments`, `pstack:tdd`, `pstack:teach`, `pstack:technical-writing`, `pstack:typescript-best-practices` | Focused engineering workflows. |
+| `principle-*` (24 skills) | Engineering principles used by the orchestrator. |
 
 ## Playbooks
 
-Loaded via `skill_view(name='pstack:poteto-mode', file_path='playbooks/<name>.md')`:
+Loaded via `skill_view(name='pstack:poteto-mode', file_path='playbooks/<name>.md')`. 23 in all:
 
 - `investigation.md` - read-only question, trace behavior
 - `bug-fix.md` - reproduce, root-cause, fix with evidence
 - `feature.md` - plan, design, delegate, verify
 - `perf-issue.md` - measure, profile, fix, measure again
+- `hillclimb.md` - sustained improvement of one metric
 - `refactoring.md` - behavior-preserving restructuring
+- `runtime-forensics.md` - diagnose a live symptom from instrumentation
+- `trace-forensics.md` - diagnose a captured profile or trace
+- `prototype.md` - throwaway sketches that settle a decision by observation
+- `visual-parity.md` - pixel-exact UI equivalence
+- `authoring-a-skill.md` - write or edit a SKILL.md
+- `eval.md` - blinded test of a skill or prompt change
+- `babysit.md` - drive a PR or stack to merge-ready
+- `shipping.md` - verify a green stack, land the verified run
 - `autonomous-run.md` - long task with falsifiable exit predicate
-- `figure-it-out.md` - large/cross-cutting work, design your own workflow
+- `autopilot-full.md` - PR queue to merged, one owner per PR
+- `autopilot-stack.md` - autopilot-full without the merge
+- `session-pickup.md` - resume a prior agent's in-flight work
+- `pause-safely.md` - suspend in-flight work so it can resume
+- `multi-phase-plan.md` - written plan for work that spans stacked PRs
+- `worktree-cleanup.md` - reclaim disk from merged or abandoned worktrees
+- `opening-a-pr.md` - open a ready PR from small commits
+- `figure-it-out.md` - large or cross-cutting work, design your own workflow
 
 ## Guide
 
@@ -43,7 +65,7 @@ Read the guide in order the first time. After that, each page stands alone.
 1. [Set up pstack](docs/guide/01-setup.md) - install, pick models, first task
 2. [Route work through poteto-mode](docs/guide/02-poteto-mode.md) - give it a goal, watch it pick a playbook
 3. [Understand the code](docs/guide/03-understand.md) - pstack:how before you edit anything
-4. [Design the change](docs/guide/04-design.md) - pstack:architect and pstack:interrogate before code locks in
+4. [Design the change](docs/guide/04-design.md) - pstack:architect, pstack:arena and pstack:interrogate before code locks in
 5. [Build and clean](docs/guide/05-build-and-clean.md) - build playbooks, TDD, unslop
 6. [Verify and ship](docs/guide/06-verify-and-ship.md) - prove behavior, open a PR, merge
 7. [Run work overnight](docs/guide/07-overnight.md) - autonomous contracts, decision logs
@@ -64,13 +86,20 @@ Then in any chat session:
 | Command | What it does |
 |---------|--------------|
 | `/poteto-mode` | Load the orchestrator (task routing, principles, delegation). |
+| `/poteto-help` | Ask how pstack works or which skill fits. Returns an answer and a prompt, starts no work. |
 | `/how` | Codebase exploration. "How does X work?" |
 | `/architect` | Design types and boundaries before building. |
+| `/arena` | Fan out N attempts at one task, pick a base, graft the best. |
 | `/interrogate` | Adversaries break a change; only run-proven findings survive. |
 | `/swarm` | Fan out parallel workers. |
 | `/unslop` | Strip AI writing patterns from prose. |
 | `/setup-pstack` | Pick the delegate model and reasoning budget. |
 | `/reframe` | Learn the expert words for what you're building, with checked sources, and rewrite your description with them. |
+| `/correct` | Mine history for repeated agent mistakes and fix each in the repo, not in the prompt. |
+| `/ketchup` | Catch up on this chat in plain words, with every pending call listed. |
+| `/ketchup-video` | The same catch-up as a short subtitled video. |
+| `/statechart` | Draw a TLA+ model or Lean 4 proof as a checked Mermaid statechart. |
+| `/make-bot-ui` | Build a webhook-driven page for a Grok Bot. |
 
 Append an instruction after the command: `/how how does auth work in this repo`
 
@@ -88,6 +117,15 @@ hermes config set skills.external_dirs '["plugins/pstack/skills"]'
 ```
 
 Hermes loads it on next session start.
+
+## Automations and harness docs
+
+- [`automations/benny/`](automations/benny/README.md) is a dormant pack of two Hermes cron jobs for Slack issue reports: one triages each report, the other reproduces confirmed bugs and may open a draft fix. The loader does not register its skills. Point an agent at [`FOR_AGENTS.md`](automations/benny/FOR_AGENTS.md) to set it up.
+- [`docs/harness/claude-code.md`](docs/harness/claude-code.md) maps this plugin's Hermes tool names (`delegate_task`, `todo`, `skill_view`, `clarify`) to Claude Code names, for running the skills there.
+
+## Upstream coverage
+
+Every file in the upstream pstack tree has a local counterpart, adapted for Hermes or ported as is (skill scripts, images, the logo). `python3 scripts/check_upstream.py <upstream pstack dir>` checks it. The Hermes port deliberately skips upstream's per-role model slugs and the `# defaults` rule migration, because Hermes runs one `delegation.model`.
 
 ## Releasing
 

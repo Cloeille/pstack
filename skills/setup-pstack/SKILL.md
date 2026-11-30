@@ -66,7 +66,7 @@ Tell the user what was written and that it applies to new sessions. Panel skills
 
 ### 8. Offer a verification path (optional)
 
-Check whether the project has a way to drive the real app for proof: a `verify-*` skill or an existing harness (e2e suite, smoke script). If it has neither, say so once and suggest writing one, so agents can prove changes the way a user would. Don't push.
+Check whether the project has a way to drive the real app for proof: a `verify-*` skill or an existing harness (e2e suite, smoke script). If it has neither, say so once and offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with `pstack:create-verification-skill`." On yes, load that skill. On no, move on without pushing.
 
 ### 9. Offer a formal verification skill (optional)
 

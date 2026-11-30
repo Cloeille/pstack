@@ -40,7 +40,7 @@ flowchart LR
     H --> I[Verify]
 ```
 
-The runners use the delegate model set by [`pstack:setup-pstack`](../../skills/setup-pstack/SKILL.md). Change `delegation.model` between runs if you want different models in the panel. You can adjust the candidate count per task. Ask for more when the decision matters, fewer when it doesn't:
+The runners use the delegate model set by [`pstack:setup-pstack`](../../skills/setup-pstack/SKILL.md). Change `delegation.model` between runs if you want different models in the panel, or run `pstack:setup-pstack` to add per-role model routes with the `advanced-delegation` plugin. You can adjust the candidate count per task. Ask for more when the decision matters, fewer when it doesn't:
 
 ```text
 load pstack:arena this, 5 candidates. the cache key format is expensive to change later.

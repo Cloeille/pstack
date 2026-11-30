@@ -124,8 +124,13 @@ The [release notes]($SELF/releases/tag/$VERSION) list the changes since the prev
 ## Disclosure (rule 13)
 
 - Markdown skills plus a stdlib-only loader that reads each \`SKILL.md\` it registers.
-- No network calls, no background processes, no credentials, no telemetry.
-- \`skills/show-me-your-work/scripts/log.sh\` is a helper script the agent may run on request to append rows to a local TSV decision log. It is not run at load time.
+- Nothing runs at load time: no network calls, no background processes, no credentials, no telemetry.
+- Helper scripts the agent runs only on the user's request:
+  - \`skills/show-me-your-work/scripts/log.sh\` appends rows to a local TSV decision log.
+  - \`skills/poteto-mode/scripts/\` (watch-pr, TypeScript, Bun) runs \`bun install --frozen-lockfile\` against the committed \`bun.lock\` on first use, then reads PR state via \`gh\`.
+  - \`skills/statechart/scripts/\` fetches Java (\`temurin-25\`) and \`tla2tools.jar\` v1.7.4 from the official TLA+ GitHub release via \`mise\`, pinned by sha256 (rule 17), unless \`TLA2TOOLS\` and \`JAVA\` are set.
+- \`skills/make-bot-ui\` tells the user how to install Tailscale with its official \`curl | sudo sh\` script.
+- No binaries, archives or bytecode in the tree. No self-updating code.
 
 ## Type of Change
 

@@ -140,7 +140,7 @@ EOF
 
 if [ -n "$pr_number" ]; then
   echo "reusing $UPSTREAM#$pr_number (branch $branch)"
-  run gh pr edit "$pr_number" -R "$UPSTREAM" --title "$title" --body-file "$tmp/body.md"
+  run gh api -X PATCH "repos/$UPSTREAM/pulls/$pr_number" -f "title=$title" -F "body=@$tmp/body.md" --silent
 else
-  run gh pr create -R "$UPSTREAM" --base main --head "Cloeille:$branch" --title "$title" --body-file "$tmp/body.md"
+  run gh api "repos/$UPSTREAM/pulls" -f base=main -f "head=Cloeille:$branch" -f "title=$title" -F "body=@$tmp/body.md" --jq .html_url
 fi

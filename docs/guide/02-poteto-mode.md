@@ -53,6 +53,16 @@ keep going until done
 
 Short works because the mode is sticky and the playbook holds the structure. Your words carry the intent, and the skill carries the rigor.
 
+## Name what you're after
+
+When you can't name what you're after, run [`pstack:reframe`](../../skills/reframe/SKILL.md) on your own description and files first:
+
+```text
+/reframe the settings page saves some fields right away and others only on submit, and people lose edits.
+```
+
+If your description could be more than one problem, the agent lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. Then it gives 8 to 12 expert terms, ranked by how much each would change what you build. Each comes with the part of your description it names, a real project that uses it, with the link checked, and what it lets you ask an agent for. It also borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, and says where each analogy breaks. Then it rewrites your description with the new words. Send the rewrite, for example with `pstack:poteto-mode`, or run `pstack:sharpen` on it.
+
 ## Switch tasks with "new task"
 
 A long chat accumulates context from the last task. When you change subjects, say so:

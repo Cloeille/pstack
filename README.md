@@ -125,7 +125,7 @@ Hermes loads it on next session start.
 
 ## Upstream coverage
 
-Every file in the upstream pstack tree has a local counterpart, adapted for Hermes or ported as is (skill scripts, images, the logo). `python3 scripts/check_upstream.py <upstream pstack dir>` checks it. The Hermes port deliberately skips upstream's per-role model slugs and the `# defaults` rule migration, because Hermes runs one `delegation.model`.
+Every file in the upstream pstack tree has a local counterpart, adapted for Hermes or ported as is (skill scripts, images, the logo). `python3 scripts/check_upstream.py <upstream pstack dir>` checks it. The Hermes port deliberately skips upstream's per-role model slugs and the `# defaults` rule migration, because Hermes runs one `delegation.model` unless the `advanced-delegation` plugin adds model routes, which `pstack:setup-pstack` can configure.
 
 ## Releasing
 

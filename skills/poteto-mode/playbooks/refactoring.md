@@ -1,29 +1,16 @@
-# Refactoring Playbook
+### Refactoring
 
-**Trigger:** Behavior-preserving structural change. Rename, extract, reorganize, simplify.
+**You own the contract. The structure changes. The behavior does not.** Distinct from Feature, which adds behavior, and Bug fix, which corrects it. Renames, extracts, reorganizations, simplifications.
 
-## Steps
+If the cleanup reveals a missing feature or a real bug, split it out and ship the structural change first against the pinned contract. A redesign is allowed, but name it and route to Feature. Large or cross-cutting structural work belongs to `pstack:figure-it-out`. This playbook is the focused-to-medium change.
 
-1. **Capture baseline behavior.** Before any change, record what "correct" looks like:
-   - Run the test suite (`terminal`). Save the output.
-   - If tests are sparse, identify key behaviors manually and verify them. Document inputs → expected outputs.
-   - This baseline is your oracle for every step that follows.
+1. Pin the behavior contract first. Trace the affected subsystem to learn the contract, then write a characterization test, snapshot, or equivalence harness that captures current behavior (and a saved test-suite run) before any structure moves. If the area has no coverage, write the pin before touching structure. Type check and lint are not a pin.
+2. Name the structure the code is missing per **principle-model-the-domain**. Boring code stays when the shape is already clear and local. The reshape must delete branches or invalid states, not add indirection.
+3. Name the target shape. State what the module layout, types, and call graph should be if built today (**principle-foundational-thinking**, **principle-redesign-from-first-principles**). If the target crosses a function boundary, run `pstack:architect` for the shape before the move.
+4. Subtract before you add. Delete dead code, collapse one-caller wrappers, drop redundant validators, and remove orphan references before introducing the new shape (**principle-subtract-before-you-add**). The smallest change that reaches the target shape ships (**principle-laziness-protocol**). A speculative cleanup that "might help" gets reverted.
+5. Move in small behavior-preserving steps, each keeping the pin green (`terminal`), each its own commit. For API reshapes, migrate every caller and delete the old API in the same wave (**principle-migrate-callers-then-delete-legacy-apis**). No compatibility shims, no parallel old-and-new paths. Spot-check every rename against the actual files. Renames silently miss usages in strings, prose, and back-references. Delegate the mechanical edits to a `delegate_task` subagent with a specific scope (file paths, the names being moved, the behavior to hold).
+6. Prove behavior is unchanged on the real artifact, not "it compiles" (**principle-prove-it-works**). For larger reshapes, run an equivalence check: a script that diffs old-vs-new outputs, a recorded baseline replayed against the new code, or a smoke run on the matching surface. Any behavioral difference is a bug, so fix it or revert.
+7. Confirm the change is worth keeping. The success measure is reduced reader load (**principle-minimize-reader-load**). If the diff does not lower reader load somewhere, revert it.
+8. Rebase into small ordered commits. A subtraction commit, then the reshape, then any follow-on cleanup. Shape them with the **sequence-verifiable-units** principle skill, so each behavior-preserving slice stays green before the next. Run **Opening a PR** (`skill_view(name='pstack:poteto-mode', file_path='playbooks/opening-a-pr.md')`).
 
-2. **Plan the restructuring.** Write down the sequence of moves. Each move should be:
-   - Small enough to verify in isolation.
-   - Independently committable (compiles, tests pass).
-   - Ordered so earlier moves don't depend on later ones.
-
-3. **Execute in small verified steps.** For each move:
-   - Make the change (`patch`, `write_file`, or `delegate_task` for mechanical transforms).
-   - Run the test suite / verification immediately.
-   - If anything breaks, fix it *in this step* before moving on.
-   - Commit this step with a message describing the structural change.
-
-4. **Verify behavior unchanged** after the full sequence. Same tests, same manual checks as step 1. Diff the outputs. Any behavioral difference is a bug - find it and fix it or revert.
-
-5. **Commit each step separately.** The git history should tell the story: each commit is one structural move, all tests green. Reviewers can bisect to any commit and see correct behavior.
-
-## Key Rule
-
-Behavior must be identical before and after. A refactoring that changes behavior is not a refactoring - it's a feature or a bug. Verify after *every* step, not just at the end. The moment you skip verification is the moment you introduce a subtle regression you'll spend 3x longer finding.
+**Reply:** the structure that changed, the pin you held it against, the equivalence proof, the reader-load delta, what shipped and what got reverted. No new behavior.

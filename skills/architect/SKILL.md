@@ -19,4 +19,4 @@ Before writing code, trace every system the change touches, then sketch two diff
 
 Before building a new subsystem, feature, or significant refactor, when the shape of the code matters more than getting something running fast.
 
-For a large or contested design, run two or more candidates in parallel with `delegate_task`, each producing its own sketch, or stress-test the pick with `pstack:interrogate`, instead of sketching alone.
+For a large or contested design, run `pstack:arena` (parallel candidates through `delegate_task`, each producing its own sketch) instead of sketching alone, or stress-test the pick with `pstack:interrogate`, instead of sketching alone.

@@ -1,25 +1,12 @@
-# Autonomous Run Playbook
+### Autonomous run
 
-**Trigger:** Long task, user stepping away. "Run until done", "going to bed", "finish this".
+**You own the exit condition. Define done, then drive to it without stopping.** For "run until done", "going to bed", "finish this".
 
-## Steps
+1. State the exit condition as a checkable predicate before the first iteration (tests green, repro fixed, all N PRs merged, pixel-diff zero). A vague goal ("make it better") goes back to the user for a sharper one.
+2. Pick the wake mechanism. An event to watch (CI, a merge, a ref advancing) gets a watcher that wakes you on the event, with a long time-based heartbeat as fallback. No event gets a fixed-interval heartbeat sized to when the result is worth re-checking. Schedule it with `cronjob`, and use `delegate_task` for a watcher subagent.
+3. Each iteration makes the smallest change the evidence justifies, verifies it against the predicate (`terminal`), commits if it advanced, and discards changes that didn't help. Belt-and-suspenders that "might help" gets reverted, not left to ride. Sequence the work via the **sequence-verifiable-units** principle skill, verifying each unit before the next instead of batching checks at the end.
+4. Mid-run discoveries that support the goal are yours. Address broken skills, related bugs, flaky verifiers, review noise, tooling failures, orphaned follow-ups, and fixable drift yourself via poteto-mode. Put out-of-band fixes in their own PR. Do not park reversible work for the human. Surface only irreversible actions, genuine product or preference calls no experiment can settle, or a real dead end. Keep the predicate as the main drive, and return to it after each side fix.
+5. Checkpoint every iteration via the **show-me-your-work** skill, a row for what changed and whether the predicate moved. After 3 iterations with no progress, step back and reassess the approach.
+6. Stop when the predicate is met. Run the full check one final time. A plateau is not a stop, so keep going and pivot your approach to push past it (different decomposition or order, or `pstack:interrogate` on your assumptions). Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory.
 
-1. **State the exit condition as a checkable predicate.** Before starting, write it down explicitly: "Done when: all 47 migration files pass `pytest tests/migration/`" or "Done when: every `.jsx` file in `src/` uses the new import path and `npm test` passes." Vague goals ("make it better") get sent back to the user for clarification.
-
-2. **Run the loop.** Each iteration:
-   - Make the **smallest change** the evidence justifies.
-   - Verify: does it advance toward the predicate? (`terminal` to run tests/checks.)
-   - **Commit if it advanced.** Discard and try differently if it didn't.
-   - Never make two unverified changes in a row.
-
-3. **Handle side discoveries that support the goal.** Broken tests, related bugs, flaky verifiers - fix them yourself as they appear. Don't log them for later; they'll block the predicate if you ignore them. Keep fixes in separate commits.
-
-4. **Checkpoint every iteration.** After each commit, re-evaluate: how many units remain? Is the approach still converging? If you've made 3 iterations with no progress, step back and reassess the approach - don't keep grinding the same wall.
-
-5. **Stop when the predicate is met.** Run the full check one final time. Report: what was done, how many iterations, what side-fixes were needed.
-
-**Plateau is not a stop.** If you're stuck, change approach - different decomposition, different order, ask `pstack:interrogate` to challenge your assumptions. Only stop for: predicate met, or a blocker that genuinely requires user input (credentials, ambiguous requirements, external service down).
-
-## Key Rule
-
-Define done as a falsifiable predicate before starting. Every iteration either advances toward it (commit) or teaches you something (try differently). No open-ended wandering.
+**Reply:** the exit condition, iterations run, what landed, what was discarded, final predicate state.

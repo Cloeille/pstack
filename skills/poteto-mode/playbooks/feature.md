@@ -1,29 +1,20 @@
-# Feature Playbook
+### Feature
 
-**Trigger:** New behavior or changed behavior requested.
+**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead. You write the contracts, subagents write the code.
 
-## Steps
+1. Trace the affected subsystem.
+2. `pstack:architect` for the shape.
+3. Write the throughput checkpoint as four todo items (Hermes `todo` tool). A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
+   - **Blocking first steps.** Gates run before fan-out.
+   - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
+   - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle skill). Serialize only for real invariants.
+   - **Smallest safe decomposition.** If one worker is best, name why.
+4. Delegate code-writing to a `delegate_task` subagent with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before the delegate writes logic, and success criteria). When the implementation admits multiple valid shapes (error handling, abstraction layer, test structure), delegate via `pstack:arena` instead so the runners surface the alternatives and the cross-judge guards the pick. Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). A subagent that cannot spawn satisfies this by owning the diff directly with the same review separation. No "standing by" reply that waits on a nested agent. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally. Review every diff with `read_file` against the design, and apply the ladder to anything unrequested.
+5. Verify on the matching surface (`terminal` for a CLI, `browser_navigate` for a UI). "Inconclusive" or wrong-surface is not a pass. Flag it.
+6. Rebase into small, ordered commits. Stack follow-ups. Use the **sequence-verifiable-units** principle skill, building, verifying, and committing each small unit before the next.
+7. If the design is contested, `pstack:interrogate` before shipping.
+8. Run **Opening a PR** (`skill_view(name='pstack:poteto-mode', file_path='playbooks/opening-a-pr.md')`).
 
-1. **Understand the subsystem.** Trace every module the feature touches. Don't design until you know what's already there.
+Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline. That owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries. Spawn a fresh owner rather than chaining interrupts.
 
-2. **Design exploration.** Run `pstack:architect` for the shape. Output: a short design doc with the chosen approach and its trade-offs.
-
-3. **Throughput checkpoint.** Before delegating, answer in writing:
-   - What are the blocking first steps (must happen before anything else)?
-   - What workstreams are independent and parallelizable?
-   - What shared mutable state exists between workstreams?
-   - What is the smallest safe decomposition into delegate-sized units?
-
-4. **Delegate implementation.** Use `delegate_task` for each unit with specific scope: files to touch, interfaces to respect, tests to write. You write the contracts; subagents write the code.
-
-5. **Review every diff.** Read what came back with `read_file`. Check: does it match the design? Does it introduce unrequested abstractions? Apply the ponytail ladder.
-
-6. **Verify on matching surface.** Run the feature end-to-end - `terminal` for CLI, `browser_navigate` for UI. Not "tests pass" alone; the actual user-facing behavior works.
-
-7. **Rebase into small ordered commits.** Each commit compiles, passes tests, and tells one story. Squash fixups.
-
-8. **If contested** - design choice is non-obvious or risky - run `pstack:interrogate` before shipping. Let it attack your assumptions.
-
-## Key Rule
-
-You own the design. Delegate implementation, stay in the lead. A subagent writes code; you decide *what* code to write and whether the result ships.
+**Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.

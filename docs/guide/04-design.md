@@ -24,7 +24,7 @@ The design isn't sacred once code starts. If the same workaround keeps coming ba
 load pstack:arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
 ```
 
-[`pstack:arena`](../../skills/arena/SKILL.md) is the general tool underneath. N subagents attempt the same design or code brief in parallel, each writing to its own worktree or directory. A read-only judge scores every candidate against a rubric. When a delegation model from another vendor than the parent is configured, the judge runs on it. When it is not, the coordinator says the vendor check did not run. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, and verifies the result.
+[`pstack:arena`](../../skills/arena/SKILL.md) is the general tool underneath. N subagents attempt the same design or code brief in parallel, each writing to its own worktree or directory. A read-only judge scores every candidate against a rubric. The judge runs on another vendor's model when one is available, from a model route or a configured delegation model. When none is, the coordinator says the vendor check did not run. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, and verifies the result.
 
 ```mermaid
 flowchart LR
@@ -40,7 +40,7 @@ flowchart LR
     H --> I[Verify]
 ```
 
-The runners use the delegate model set by [`pstack:setup-pstack`](../../skills/setup-pstack/SKILL.md). Change `delegation.model` between runs if you want different models in the panel, or run `pstack:setup-pstack` to add per-role model routes with the `advanced-delegation` plugin. You can adjust the candidate count per task. Ask for more when the decision matters, fewer when it doesn't:
+With model routes from [`pstack:setup-pstack`](../../skills/setup-pstack/SKILL.md), the runners take the `pstack-panel-*` routes in turn. On the default backend, the runners use the one delegate model. Change `delegation.model` between runs for different models, or run `pstack:setup-pstack` to add routes with the `advanced-delegation` plugin. You can adjust the candidate count per task. Ask for more when the decision matters, fewer when it doesn't:
 
 ```text
 load pstack:arena this, 5 candidates. the cache key format is expensive to change later.
@@ -62,7 +62,7 @@ Reach for it when parallelism buys coverage or lets independent checks race. `ps
 load pstack:interrogate the whole branch, but skeptically. no nitpicks unless it's an actual bug or regression.
 ```
 
-[`pstack:interrogate`](../../skills/interrogate/SKILL.md) gives the change and its intent to adversaries spawned with `delegate_task`, and each tries to break it with a run against the real code. Adversaries find different failures. A finding survives only when rerunning its command shows a failure that breaks the intent. The report lists every verified finding with the adversaries that found it, then what each adversary dropped and why, and applies nothing.
+[`pstack:interrogate`](../../skills/interrogate/SKILL.md) gives the change and its intent to adversaries spawned with `delegate_task`, one per `pstack-panel-*` route when you have two or more, and each tries to break it with a run against the real code. Adversaries find different failures. A finding survives only when rerunning its command shows a failure that breaks the intent. The report lists every verified finding with the adversaries that found it, then what each adversary dropped and why, and applies nothing.
 
 Read the Dropped list too. You can override the verdict.
 

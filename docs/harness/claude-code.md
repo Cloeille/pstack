@@ -34,7 +34,7 @@ The skills in this plugin use Hermes Agent names. In Claude Code, read this file
 
 ## Models
 
-Hermes runs every delegate on one `delegation` setting, so this plugin has no per-role model table.
+Hermes runs every delegate on one `delegation` setting unless the `advanced-delegation` plugin adds model routes. This plugin has no per-role model table. Claude Code's `Agent` tool has no `option` parameter, so skills omit it there.
 
 | Hermes | Claude Code |
 | --- | --- |

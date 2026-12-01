@@ -41,7 +41,7 @@ scripts/
 
 ## Upstream sync
 
-Every upstream pstack file must keep a local counterpart. Run `python3 scripts/check_upstream.py <upstream pstack dir>` on every sync and keep it green. Renames (for example `agents/poteto-agent.md` to `skills/poteto-mode/worker.md`) live in that script. Per-role model slugs and the `# defaults` rule migration are not ported, because Hermes runs one `delegation.model`.
+Every upstream pstack file must keep a local counterpart. Run `python3 scripts/check_upstream.py <upstream pstack dir>` on every sync and keep it green. Renames (for example `agents/poteto-agent.md` to `skills/poteto-mode/worker.md`) live in that script. Per-role model slugs and the `# defaults` rule migration are not ported. Hermes runs one `delegation.model` unless the `advanced-delegation` plugin adds model routes, which `pstack:setup-pstack` names by role.
 
 ## Adding a skill
 

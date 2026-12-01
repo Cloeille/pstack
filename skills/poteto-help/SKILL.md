@@ -33,11 +33,11 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- Empty `delegation.model` and `delegation.reasoning_effort` in `hermes config get delegation` mean `/setup-pstack` hasn't run for this user, so every subagent runs on the parent chat model at its default effort.
+- Read `delegation.backend`, `delegation.model`, and `delegation.reasoning_effort` one key at a time with `hermes config get <key>`. A whole-section read such as `hermes config get delegation` prints keys when redaction is off. An unset `delegation.backend` means `default`. A `model_map` or `profile_routes` backend needs the `advanced-delegation` plugin. Check it with `hermes plugins list --plain --no-bundled | grep advanced-delegation`. Its line starts with `enabled`, `not enabled`, or `disabled`, and only `enabled` means the plugin runs. With the plugin enabled, subagents run on model routes or Hermes profiles. With it disabled or absent, Hermes refuses every subagent, so point the user at `/setup-pstack`. On the `default` backend, an empty `delegation.model` and `delegation.reasoning_effort` mean `/setup-pstack` hasn't run for this user, so every subagent runs on the parent chat model at its default effort.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
-When the delegation settings are empty and it matters, ask whether the user wants to pick a delegate model and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together in plain text. Offer two choices:
+When the `default` backend has empty delegation settings and it matters, ask whether the user wants to pick a delegate model and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together in plain text. Offer two choices:
 
 - Now: give them `/setup-pstack` to type, and answer their question too.
 - Later: answer their question, and add one line saying every subagent keeps the parent's model until they run `/setup-pstack`.
@@ -45,12 +45,12 @@ When the delegation settings are empty and it matters, ask whether the user want
 ## Get set up
 
 1. Install the plugin, for example `hermes plugins install` with this repo's URL, and start a new session.
-2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget and a delegate model, and writes Hermes' `delegation` settings. The settings apply to new sessions. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
+2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget and the delegate models, offers per-role model routes through the `advanced-delegation` plugin, and writes Hermes' `delegation` settings. The settings apply to new sessions. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
 Installing changes nothing until the user invokes a skill. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on `delegate_task` subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or a cheaper delegate model. Leaving `delegation.model` empty runs subagents on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on `delegate_task` subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget, or cheaper models for the delegate or its routes. On the default backend, leaving `delegation.model` empty runs subagents on the chat's model, which saves tokens when the chat runs on a cheaper model. Fewer `pstack:arena` candidates, or fewer panel routes for `pstack:interrogate`, run fewer subagents. Save `/poteto-mode` for work that needs rigor.
 
 The skills use the Agent Skills format, so other tools can read them. But most workflow skills, including `/poteto-mode`, `/how`, and `/teach`, rely on Hermes tools such as `delegate_task`, `terminal`, and `session_search`, so those parts may not work elsewhere.
 
@@ -95,7 +95,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
-| Pick the delegate model and a reasoning budget | [`/setup-pstack`](../setup-pstack/SKILL.md) |
+| Pick the delegate models and a reasoning budget | [`/setup-pstack`](../setup-pstack/SKILL.md) |
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
@@ -141,7 +141,7 @@ Principles are one-rule skills that `/poteto-mode` reads and cites in its replie
 |---|---|
 | The mode stopped applying after a few turns | Its effect fades as the chat moves on. Load `/poteto-mode` again at the start of each task. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
-| A new model choice had no effect | The delegation settings from `/setup-pstack` apply to new sessions. Start one. |
+| A new model choice had no effect | The delegation settings from `/setup-pstack` apply to new sessions. Start one, or run `/delegation model_map --now` for routes. Under `model_map`, `delegation.model` does nothing. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
 | A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. |
 | Parallel agents overwrote each other | Give each agent its own `git worktree` or scratch copy, so no two write the same files. |

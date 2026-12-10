@@ -11,55 +11,40 @@ metadata:
     related_skills: []
 ---
 
+
 # Unslop
 
-Remove AI-generated writing patterns. Make prose sound human.
+Edit text to remove AI patterns. Find prose surfaces with `search_files` and `read_file`, scan for the rules below, then rewrite with `patch`. Preserve meaning and match the intended tone.
 
-## When to Use
+Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
-Apply after drafting any user-facing text: docs, READMEs, commit messages, comments, reports, emails. Run as a final pass before delivery.
+3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
+5. No vague attributions ("experts believe"). Name the source or delete.
+7. No AI vocabulary: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.
+8. Say "is" or "has", not "serves as", "stands as", "boasts", "features".
+9. No "not just X, but Y". State the point.
+10. Don't force ideas into threes.
+11. One name per thing. Repeat it.
+12. No "from X to Y" unless X and Y sit on a real scale.
+13. No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma.
+14. A colon goes before a list or an example, never mid-sentence as a connector.
+15. Don't bold every proper noun or acronym.
+16. No bold label and colon that restates its line ("**Performance:** Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
+17. Sentence case headings.
+18. No decorative emojis.
+19. Straight quotes.
+20. No chatbot phrases ("I hope this helps!", "Let me know if...").
+22. No praise or agreement openers. Respond directly.
+23. Cut filler. "In order to" becomes "to". Delete "it is important to note that".
+24. One hedge at most: "may".
+25. No generic conclusions. State specific plans or facts.
+26. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
+27. Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
+28. One idea per sentence. Split a sentence the reader has to reread.
+29. Active voice. Name the actor unless it is unknown or doesn't matter.
+30. Cut adverbs or use a stronger verb. Give the number.
+31. Use the plain word: "use", not "utilize" or "leverage".
+32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
 
-## Patterns to Detect and Kill
-
-### Content Smells
-
-- **Puffery**: "revolutionary", "groundbreaking", "elegant" - delete or replace with specifics
-- **Name-dropping**: gratuitous mentions of frameworks/people for authority - cut unless citing a source
-- **Superficial -ing phrases**: "leveraging the power of", "harnessing cutting-edge" - say what it does
-- **Promotional language**: "exciting", "powerful", "seamless" - state facts instead
-- **Vague attributions**: "experts say", "studies show" - cite or cut
-
-### Language Smells
-
-- **AI vocabulary** - ban list: additionally, crucial, delve, enhance, foster, garner, interplay, intricate, landscape, pivotal, showcase, tapestry, testament, underscore, vibrant. Replace with plain words or restructure.
-- **Fancy 'is' substitutes**: "represents", "constitutes", "serves as" - just say "is"
-- **"Not just X but Y"** - pick the stronger claim and say it once
-- **Rule of three**: "fast, reliable, and scalable" - pick the one that matters most here
-- **Synonym cycling**: using three words for the same thing to sound varied - pick one and repeat it
-
-### Style Smells
-
-- **Em dashes** - avoid entirely. Use periods or commas. Every em dash is a sentence that couldn't commit to being one or two sentences.
-- **Colons as mid-sentence connectors**: "The answer is clear: we need X" - rewrite as two sentences or drop the windup
-- **Rhetorical questions as transitions**: "But what does this mean?" - state it directly
-- **One-sentence paragraphs for drama** - merge into surrounding paragraph or cut
-
-## Procedure
-
-1. **Scan** - read all prose surfaces (docs, comments, UI strings) via `read_file` or `search_files`. Flag pattern matches from the lists above.
-
-2. **Rewrite** - fix each flag. Preserve meaning. Shorter is better. Use `patch` for targeted fixes.
-   - Replace banned words with plain equivalents
-   - Collapse inflated phrases to direct statements
-   - Break em-dash sentences into two sentences
-   - Delete puffery that carries no information
-
-3. **Add soul** - mechanical de-slopping produces bland text. After cleaning:
-   - **Have opinions**: "X is better than Y because Z" beats "X and Y each have tradeoffs"
-   - **Vary rhythm**: mix short sentences with longer ones. Not every sentence needs a clause.
-   - **Acknowledge complexity**: "this breaks when..." is more trustworthy than "this handles..."
-   - **Use 'I' when it fits**: first person beats passive voice for decisions and recommendations
-   - **Let some mess in**: one imperfect-but-honest sentence beats three polished-but-empty ones
-   - **Be specific**: "saves ~200ms per request" beats "significantly improves performance"
-
-4. **Self-audit** - reread the final text. If any sentence could appear in a random AI blog post without looking out of place, rewrite it.
+After the rules pass, reread the text. If a sentence could appear in a random AI blog post, rewrite it with a specific fact, a number, or a decision. Bland output means the rules were applied mechanically.

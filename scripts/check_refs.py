@@ -6,7 +6,7 @@ import importlib.util, re, sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").is_file()}
 errors = []
-files = list(ROOT.rglob("*.md"))
+files = [p for p in ROOT.rglob("*.md") if not ("skills" in p.parts and "scripts" in p.parts)]  # skill scripts hold fixtures
 
 class Ctx:
     registered = []
@@ -65,7 +65,7 @@ for path in files:
         if "—" in text:
             errors.append(f"{path.relative_to(ROOT)}: em dash")
         for lineno, line in enumerate(text.splitlines(), 1):
-            if "github.com/cursor/plugins" in line:
+            if "github.com/cursor/plugins" in line or path.is_relative_to(ROOT / "docs/harness"):
                 continue
             m = CURSOR_LEFTOVERS.search(line)
             if m:

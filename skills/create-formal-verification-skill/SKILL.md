@@ -43,6 +43,8 @@ Write a project-local skill with frontmatter that names the area and says when t
 
 Follow the generated skill once, as the next agent would, on a scratch change that breaks the property in the real code. It must catch the break. Then drop the scratch change and confirm that the check is back where it started: passing, or failing only on the findings you will report. A verify skill that was never run is a draft. If the skill misses the break or a step does not run, fix the skill or the verification, not the scratch change.
 
+If the check is a TLA+ model, tell the next agent to read every result with the pstack [`pstack:statechart`](../statechart/SKILL.md) skill. It shows each invariant violation the checker finds as its shortest path in plain words. When the check passes, `pstack:statechart` draws a chart of how the system moves between states. Refer to `pstack:statechart` by name. Its commands, options, and file paths change between releases and machines, so copy none of them into the generated skill or its scripts.
+
 ## Hand off
 
 Tell the user what you verified, which tool you used and why, the bounds, what the check found in plain words, how to run it, and what it does not cover. Suggest a second target only if you found a close one. Point the user at `pstack:maintain-formal-verification-skill` for bringing the verification back in line after changes that did not recheck it.

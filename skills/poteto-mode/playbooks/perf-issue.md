@@ -2,6 +2,8 @@
 
 **Trigger:** Traced slowness. "X is slow", "Y takes too long", latency/throughput regression.
 
+**You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring. Don't claim a perf ceiling without running it first. Vet the baseline and each later number with `pstack:benchmark-checklist` (condensed under Vet the Number below).
+
 ## Steps
 
 1. **Measure baseline.** Before touching anything, get a number. `terminal` with `time`, `hyperfine`, `perf stat`, `curl -w '%{time_total}'`, or app-level timing. Record the exact command and result. No baseline = no fix. Vet the baseline and every later number (see Vet the Number below).
@@ -20,11 +22,11 @@
    - Measure. Did it move the number?
    - Keep what works, revert what doesn't.
 
-4. **Implement the fix.** The winning hypothesis becomes the real change. Delegate via `delegate_task` if implementation is mechanical. Keep the change minimal. Perf fixes that restructure unrelated code are two PRs.
+4. **Implement the fix.** The winning hypothesis becomes the real change. If it crosses a function boundary, `pstack:architect` first. Delegate via `delegate_task` with a specific scope, then review the diff. Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next. Keep the change minimal. Perf fixes that restructure unrelated code are two PRs.
 
-5. **Measure again.** Same command, same conditions as step 1. Record before/after. The improvement must be real, reproducible, and meaningful.
+5. **Measure again.** Same command, same conditions as step 1. Record before/after. The improvement must be real, reproducible, and meaningful. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
 
-6. **Commit** with before/after numbers in the commit message.
+6. **Commit** with before/after numbers in the commit message, cite the measurement in the PR, and run **Opening a PR** (`skill_view(name='pstack:poteto-mode', file_path='playbooks/opening-a-pr.md')`). For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`skill_view(name='pstack:poteto-mode', file_path='playbooks/hillclimb.md')`).
 
 ## Vet the Number
 

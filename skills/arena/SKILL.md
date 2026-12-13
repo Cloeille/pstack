@@ -23,7 +23,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick N, at least two. Hermes runs every `delegate_task` worker on the one model set by `delegation.model` (see `pstack:setup-pstack`), so the candidates differ by prompt angle and by sampling, not by seat. Give each candidate a different starting angle in its brief (for example the simplest design, the most extensible one, the one that reuses the most existing code), and repeat one angle when the work is generation-bound, not judgment-sensitive. Spawn more for multiple design directions. If the operator has configured a delegation model from another vendor than the parent, put the extra candidates on it by running a second `delegate_task` batch under that setting. Pick each subagent's reasoning level per the Subagents section of `pstack:poteto-mode`.
+3. Pick N, at least two. When the `option` list of `delegate_task` includes two or more `pstack-panel-*` routes (set up by `pstack:setup-pstack`), assign the candidates to those routes in turn. Set each candidate's `option` to its route, so the candidates differ by model. With more candidates than panel routes, the routes repeat. Otherwise omit `option`, and the candidates differ by prompt angle and by sampling, not by seat. Give each candidate a different starting angle in its brief (for example the simplest design, the most extensible one, the one that reuses the most existing code), and repeat one angle when the work is generation-bound, not judgment-sensitive. Spawn more for multiple design directions. Pick each subagent's reasoning level per the DELEGATION section of `pstack:poteto-mode`.
 4. Give each candidate its own output location (a `git worktree add` under the scratch directory where the task is code, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per `pstack:principle-separate-before-serializing-shared-state`.
 
 ## Phase B: Fan out
@@ -34,7 +34,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one read-only judge with `delegate_task`. The judge has not seen the candidates' rationales, only their output paths labelled by path. When a delegation model from another vendor than the parent is configured, run the judge on it. With one vendor only, say that the vendor check did not run. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base. If the judge fails, skip it and say so.
+After all Phase B candidates complete, spawn one read-only judge with `delegate_task`. The judge has not seen the candidates' rationales, only their output paths labelled by path. Run the judge on a model from another vendor than the parent when one is available. Fable counts as Claude. With routes, pick an `option` whose description names another vendor's model. On the default backend, use `delegation.model` when it is another vendor's model. When no such model is available, or the parent model is unknown, say that the vendor check did not run. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base. If the judge fails, skip it and say so.
 
 ## Phase D: Pick a base
 

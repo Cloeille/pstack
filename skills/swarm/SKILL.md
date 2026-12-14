@@ -21,7 +21,7 @@ When a task decomposes into independent slices that can run concurrently: review
 
 ## Start
 
-Open a `todo` list with one entry per phase before launching anything.
+Open a `todo_list` with one entry per phase before launching anything.
 
 1. Frame
 2. Fan out

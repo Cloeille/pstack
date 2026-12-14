@@ -15,7 +15,7 @@ metadata:
 
 Spawn N parallel candidates at the same task, pick a base, and graft the strongest parts of the losers into it. Use it for `/arena`, "arena this", "throw it in the arena", or when one attempt at a non-trivial artifact would lock in the wrong shape. Run only when the operator invokes `/arena` or asks for `pstack:arena`.
 
-Open a todo list with the `todo` tool, one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify), before launching anything.
+Open a todo list with the `todo_list` tool, one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify), before launching anything.
 
 ## Phase A: Frame
 

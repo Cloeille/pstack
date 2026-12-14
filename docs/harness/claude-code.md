@@ -8,7 +8,7 @@ The skills in this plugin use Hermes Agent names. In Claude Code, read this file
 | --- | --- |
 | `delegate_task` | `Agent`. One `delegate_task` call with several tasks becomes several `Agent` calls in one message. |
 | `clarify` | `AskUserQuestion`. In `-p` mode it is absent, so ask in plain text. |
-| `todo` | `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
+| `todo_list` | `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
 | `skill_view(name='pstack:<name>')`, `skill_view(name='pstack:<name>', file_path='<file>')`, or "load `pstack:<name>`" | `Read` `<pstack>/skills/<name>/SKILL.md` (or `<pstack>/skills/<name>/<file>`) and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/pstack:<name>`. |
 | `terminal` | `Bash` |
 | `read_file`, `write_file`, `patch` | `Read`, `Write`, `Edit` |

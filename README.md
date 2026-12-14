@@ -22,6 +22,7 @@ One orchestrator skill (`poteto-mode`) routes tasks to playbooks. Supporting ski
 | `pstack:setup-pstack` | Configure the delegate models and reasoning budget, with optional per-role model routes. |
 | `pstack:reframe` | Learn the expert words for what you're building, then get your description rewritten with them. |
 | `pstack:correct` | Fix the repo so a repeated agent mistake cannot recur: architecture, then types, lint and CI, then tests, docs last. |
+| `pstack:no-prose` | Cut agent-facing markdown bloat: replace enforceable claims with code, types, lints, or tests, delete dead prose, and drop surviving text that fails blinded ablation. |
 | `pstack:ketchup` | Plain-words catch-up on what changed in this chat, with every call waiting on you. |
 | `pstack:ketchup-video` | The `ketchup` catch-up as a short subtitled slide video. |
 | `pstack:statechart` | Check a TLA+ model or Lean 4 proof and draw it as a Mermaid statechart for the person who owns the behavior. |
@@ -96,6 +97,7 @@ Then in any chat session:
 | `/setup-pstack` | Pick the delegate models and reasoning budget. |
 | `/reframe` | Learn the expert words for what you're building, with checked sources, and rewrite your description with them. |
 | `/correct` | Mine history for repeated agent mistakes and fix each in the repo, not in the prompt. |
+| `/no-prose` | Audit agent-facing docs, rules, and skills, move enforceable claims into checks, and prune the rest by blinded ablation. |
 | `/ketchup` | Catch up on this chat in plain words, with every pending call listed. |
 | `/ketchup-video` | The same catch-up as a short subtitled video. |
 | `/statechart` | Draw a TLA+ model or Lean 4 proof as a checked Mermaid statechart. |

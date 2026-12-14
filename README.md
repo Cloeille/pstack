@@ -123,7 +123,7 @@ Hermes loads it on next session start.
 ## Automations and harness docs
 
 - [`automations/benny/`](automations/benny/README.md) is a dormant pack of two Hermes cron jobs for Slack issue reports: one triages each report, the other reproduces confirmed bugs and may open a draft fix. The loader does not register its skills. Point an agent at [`FOR_AGENTS.md`](automations/benny/FOR_AGENTS.md) to set it up.
-- [`docs/harness/claude-code.md`](docs/harness/claude-code.md) maps this plugin's Hermes tool names (`delegate_task`, `todo`, `skill_view`, `clarify`) to Claude Code names, for running the skills there.
+- [`docs/harness/claude-code.md`](docs/harness/claude-code.md) maps this plugin's Hermes tool names (`delegate_task`, `todo_list`, `skill_view`, `clarify`) to Claude Code names, for running the skills there.
 
 ## Upstream coverage
 

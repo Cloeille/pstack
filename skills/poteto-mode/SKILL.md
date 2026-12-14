@@ -112,7 +112,7 @@ Read the leaf skill in full for any principle you apply. Each leaf skill is name
 
 ## PLAYBOOK ROUTING
 
-Match the task to a playbook. Load it before starting work, and copy its steps into the `todo` tool first.
+Match the task to a playbook. Load it before starting work, and copy its steps into the `todo_list` tool first.
 
 | Task type | When to use | Playbook |
 |-----------|-------------|----------|

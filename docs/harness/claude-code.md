@@ -23,7 +23,7 @@ The skills in this plugin use Hermes Agent names. In Claude Code, read this file
 | --- | --- |
 | A `delegate_task` brief | The `Agent` `prompt`. Keep the brief self-contained. |
 | `subagent_type` omitted | `subagent_type: "general-purpose"` |
-| Read-only delegate (tools limited to `search_files` and `read_file`) | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
+| Read-only delegate (its brief says not to edit files) | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | Writing delegate | `general-purpose`. It keeps the session's MCP servers. |
 | A delegate that works in its own git worktree | `isolation: "worktree"`. Name the branch or commit the worker checks out. |
 | A delegate that works in the current checkout | Omit `isolation`. |
@@ -34,7 +34,7 @@ The skills in this plugin use Hermes Agent names. In Claude Code, read this file
 
 ## Models
 
-Hermes runs every delegate on one `delegation` setting, so this plugin has no per-role model table.
+Hermes runs every delegate on one `delegation` setting unless the `advanced-delegation` plugin adds model routes. This plugin has no per-role model table. Claude Code's `Agent` tool has no `option` parameter, so skills omit it there.
 
 | Hermes | Claude Code |
 | --- | --- |

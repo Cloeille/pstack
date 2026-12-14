@@ -19,7 +19,7 @@ Scope defaults to the repository root, or to the directories and files the calle
 
 ## 1. Inventory and classify
 
-List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.hermes.md`, `.cursorrules`, project skills under `.hermes/skills/**` and `.agents/skills/**`, and architecture or spec docs. Find them with `search_files` and read each with `read_file`. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.hermes.md`, project skills under `.hermes/skills/**` and `.agents/skills/**`, and architecture or spec docs. Find them with `search_files` and read each with `read_file`. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
 
 ## 2. Enforce first and delete dead prose
 

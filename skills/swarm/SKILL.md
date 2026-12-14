@@ -36,7 +36,7 @@ Open a `todo` list with one entry per phase before launching anything.
    - **Race**: all workers cover the same brief independently.
    - **Mix**: some workers partition, some race. Use when part of the work benefits from redundancy.
    For a race or mixed shape, declare the selection rule before spawning: `first pass`, `rank all`, or `best-of`.
-3. Set N. Match it to the number of slices (partition) or the redundancy you want (race). Every worker runs on the configured `delegation.model`. A model race means changing `delegation.model` between runs (see `pstack:setup-pstack`).
+3. Set N. Match it to the number of slices (partition) or the redundancy you want (race). When the `option` list of `delegate_task` includes `pstack-worker` (set up by `pstack:setup-pstack`), set each worker's `option` to it. For a model race with two or more `pstack-panel-*` routes in the list, give each arm its own panel route, named up front. Otherwise omit `option`. On the default backend, a model race then means changing `delegation.model` between runs. Under `model_map` with fewer than two panel routes, tell the user that a model race is not possible with these routes.
 4. Give each worker its own writable output when it writes, such as its own file or git worktree (`pstack:principle-separate-before-serializing-shared-state`). When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
 
 ## Phase B: Fan out

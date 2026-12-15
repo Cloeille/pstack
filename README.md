@@ -26,7 +26,6 @@ One orchestrator skill (`poteto-mode`) routes tasks to playbooks. Supporting ski
 | `pstack:ketchup` | Plain-words catch-up on what changed in this chat, with every call waiting on you. |
 | `pstack:ketchup-video` | The `ketchup` catch-up as a short subtitled slide video. |
 | `pstack:statechart` | Check a TLA+ model or Lean 4 proof and draw it as a Mermaid statechart for the person who owns the behavior. |
-| `pstack:make-bot-ui` | Build a page whose buttons wake a Grok Bot over a webhook routine. Needs the Grok Bot product, not Hermes. |
 | `pstack:automate-me`, `pstack:recall`, `pstack:reflect`, `pstack:show-me-your-work`, `pstack:why` | Personalization, history, reflection, evidence, and intent. |
 | `pstack:benchmark-checklist`, `pstack:blast-radius`, `pstack:bro`, `pstack:create-verification-skill`, `pstack:maintain-verification-skill`, `pstack:create-formal-verification-skill`, `pstack:maintain-formal-verification-skill`, `pstack:figure-it-out`, `pstack:in-your-own-words`, `pstack:sharpen`, `pstack:no-comments`, `pstack:tdd`, `pstack:teach`, `pstack:technical-writing`, `pstack:typescript-best-practices` | Focused engineering workflows. |
 | `principle-*` (24 skills) | Engineering principles used by the orchestrator. |
@@ -101,7 +100,6 @@ Then in any chat session:
 | `/ketchup` | Catch up on this chat in plain words, with every pending call listed. |
 | `/ketchup-video` | The same catch-up as a short subtitled video. |
 | `/statechart` | Draw a TLA+ model or Lean 4 proof as a checked Mermaid statechart. |
-| `/make-bot-ui` | Build a webhook-driven page for a Grok Bot. |
 
 Append an instruction after the command: `/how how does auth work in this repo`
 
@@ -123,6 +121,7 @@ Hermes loads it on next session start.
 ## Automations and harness docs
 
 - [`automations/benny/`](automations/benny/README.md) is a dormant pack of two Hermes cron jobs for Slack issue reports: one triages each report, the other reproduces confirmed bugs and may open a draft fix. The loader does not register its skills. Point an agent at [`FOR_AGENTS.md`](automations/benny/FOR_AGENTS.md) to set it up.
+- [`automations/make-bot-ui/`](automations/make-bot-ui/README.md) is a dormant guide for the Cursor Grok Bot product: a page whose buttons wake a bot over a webhook. It is not a Hermes skill and the loader does not register it.
 - [`docs/harness/claude-code.md`](docs/harness/claude-code.md) maps this plugin's Hermes tool names (`delegate_task`, `todo_list`, `skill_view`, `clarify`) to Claude Code names, for running the skills there.
 
 ## Upstream coverage

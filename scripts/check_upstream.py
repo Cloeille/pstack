@@ -9,6 +9,7 @@ RENAMES = {
     ".cursor-plugin/plugin.json": "plugin.yaml",
     "agents/poteto-agent.md": "skills/poteto-mode/worker.md",
     "agents/comment-sicko.md": "skills/no-comments/references/comment-sicko.md",
+    "skills/make-bot-ui/SKILL.md": "automations/make-bot-ui/README.md",
 }
 
 upstream = Path(sys.argv[1])

@@ -1,23 +1,10 @@
----
-name: make-bot-ui
-description: "Build a page whose buttons wake a Grok Bot over a webhook."
-version: 0.1.0
-author: poteto (Hermes adaptation)
-license: MIT
-platforms: [linux, macos, windows]
-metadata:
-  hermes:
-    tags: [engineering, workflow]
-    related_skills: []
----
+# Make a bot UI (dormant automation)
 
-# How to make a bot UI
-
-Run only when the operator invokes `/make-bot-ui` or asks for `pstack:make-bot-ui`.
+This is not a registered Hermes skill. The loader does not read `automations/`. It is kept for users of the Cursor Grok Bot product. Hermes users who want a webhook-driven page should build it on `hermes webhook` instead.
 
 ## Requirements
 
-This skill depends on the Cursor Grok Bot product, not on Hermes. It needs the bot's `update_state` tool (routines), the `SendToUser` secret-request card, the routine panel in that app, and its `https://api2.cursor.sh/automations/webhook/<id>` webhook endpoint. Hermes has none of these. In a plain Hermes session, say so and stop before step one. The Tailscale and local-server parts work anywhere, with `terminal` for the commands.
+This skill depends on the Cursor Grok Bot product, not on Hermes. It needs the bot's `update_state` tool (routines), the `SendToUser` secret-request card, the routine panel in that app, and its `https://api2.cursor.sh/automations/webhook/<id>` webhook endpoint. Hermes has none of these. The Tailscale and local-server parts work anywhere, with `terminal` for the commands.
 
 Build a page the user clicks. A server on this computer POSTs JSON to a webhook routine. The bot wakes with that JSON. Keep the sender key on the server. Do not put the sender key in the browser, in chat, or in this skill.
 
@@ -65,7 +52,14 @@ After the user submits the secret, you do not see the value. The value is in tha
 
 Store `{url, key}` in that UI's own directory. Buttons POST to this local server. The local server, not the browser, POSTs to the Grok Bot webhook.
 
-Bind the server to `0.0.0.0:<port>`, not `127.0.0.1`. Tailscale peers cannot reach a localhost-only bind.
+Bind the server to the Tailscale IPv4 address from `tailscale ip -4`, or to `127.0.0.1` and publish it with `tailscale serve`. Never bind to `0.0.0.0`: that exposes the page, and the stored sender key behind it, to every host on the LAN.
+
+Require a random per-page token on every POST:
+
+- Generate it at server start with `secrets.token_urlsafe(32)` (or `openssl rand -hex 32`).
+- Embed it in the served page and send it from the page as an `X-Page-Token` header.
+- The server compares it with `hmac.compare_digest` and answers 403 without calling the webhook when it is missing or wrong.
+- Do not log the token. Hand the tokenized URL only to the user.
 
 The server POSTs to the webhook URL with:
 
@@ -109,7 +103,7 @@ sudo tailscale up --hostname=<short-name> --accept-dns=false --ssh=false
 The command prints a login URL. Send that URL to the user. The user approves the machine in the browser. Do not ask for Tailscale credentials. Do not type them.
 
 After the node is online, confirm with `tailscale status` and `tailscale ip -4`.
-Probe `http://<100.x.x.x>:<port>/` and expect HTTP 200.
+Probe `http://<100.x.x.x>:<port>/` and expect HTTP 200. Probe a POST without the token and expect 403.
 
 If the login URL expires, run `tailscale up` again and send the new URL.
 

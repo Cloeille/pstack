@@ -14,11 +14,12 @@ skills/
     playbooks/*.md   # 23 step-by-step procedures
   <name>/SKILL.md    # one directory per skill: how, architect, arena, interrogate,
                      # swarm, unslop, deslop, setup-pstack, correct, ketchup,
-                     # ketchup-video, statechart, make-bot-ui, poteto-help, 20+
+                     # ketchup-video, statechart, poteto-help, 20+
                      # principle-* skills, and the rest
   <name>/scripts/    # optional TypeScript tooling (statechart, show-me-your-work, poteto-mode)
 automations/
   benny/             # dormant Hermes cron job pack for Slack issue reports (not registered)
+  make-bot-ui/      # dormant Grok Bot page builder, hardened bind and token (not registered)
 docs/
   guide/             # 10-page guide plus images/
   harness/           # claude-code.md: Hermes names mapped to Claude Code names

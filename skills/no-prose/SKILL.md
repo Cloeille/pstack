@@ -38,12 +38,12 @@ Follow the Eval playbook (`skill_view(name='pstack:poteto-mode', file_path='play
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
-3. Run 3 fresh isolated replicates per condition, each a `delegate_task` worker on a clean commit that differs only in the text under test:
+3. Run 3 fresh isolated replicates per condition, each a `delegate_task` worker on a clean commit that differs only in the text under test. Unlike step 4 of the Eval playbook, every replicate of every condition runs on one model, so the arms differ only in the text. When the `option` list of `delegate_task` includes `pstack-worker` (set up by `pstack:setup-pstack`), set that `option` on all of them. Otherwise omit `option` on all of them.
    - Condition A has the full current instructions and skills.
    - Condition B has domain-only instructions.
    - Condition C has minimal root instructions only, with zero skills and zero extra docs.
 4. Audit every run's raw transcript with `session_search` for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
-5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.
+5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, chosen as step 5 of the Eval playbook chooses its judge, counterbalancing order for pairwise comparisons.
 
 ## 4. Report, prune by the rule, and encode failures
 

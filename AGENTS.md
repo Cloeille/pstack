@@ -44,6 +44,11 @@ scripts/
 
 Every upstream pstack file must keep a local counterpart. Run `python3 scripts/check_upstream.py <upstream pstack dir>` on every sync and keep it green. Renames (for example `agents/poteto-agent.md` to `skills/poteto-mode/worker.md`) live in that script. Per-role model slugs and the `# defaults` rule migration are not ported. Hermes runs one `delegation.model` unless the `advanced-delegation` plugin adds model routes, which `pstack:setup-pstack` names by role.
 
+Some files deliberately differ from upstream. Both fixes come from [backnotprop/pstack](https://github.com/backnotprop/pstack), and a sync must keep them unless upstream ships the same fix.
+
+- `skills/poteto-mode/scripts/watch-pr/` (`github.ts`, `render.ts`, `github.test.ts`, `cli.test.ts`): a pull request opened from a fork is not attached to the watched stack, and control characters are stripped from printed review paths, authors and comment text ([cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194), closed upstream).
+- `skills/no-comments/SKILL.md` and `skills/no-comments/references/comment-sicko.md`: a comment about an outside rule that cannot be checked is kept under `REVIEW` instead of deleted, and a twice-rejected report no longer fails the whole run.
+
 ## Adding a skill
 
 1. Create `skills/<name>/SKILL.md` with proper frontmatter.

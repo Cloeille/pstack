@@ -43,7 +43,7 @@ test(
             [
               path.join(here, "../statechart.ts"),
               path.join(dir, `${name}.tla`),
-              ...(fs.existsSync(view) ? ["--view", view] : []),
+              ...(fs.existsSync(view) ? ["--trusted", "--view", view] : []),
               "--out",
               out,
             ],

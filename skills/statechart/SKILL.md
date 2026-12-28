@@ -26,17 +26,17 @@ Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the 
 Work in a scratch folder outside the repo, write a TLA+ spec and its config, and run:
 
 ```sh
-<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
+<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--trusted] [--out DIR]
 ```
 
-The first TLA+ run installs TLC and Java with mise and needs network access. `--tactics` applies only to `.lean` files and exits 2 on `.tla` inputs.
+TLA+ mode needs Java 11 or later: the command uses `JAVA`, else `java` on `PATH`, and never installs it. The first TLA+ run installs `tla2tools.jar` with mise, pinned by sha256, and needs network access, unless `TLA2TOOLS` is set. `--tactics` applies only to `.lean` files and exits 2 on `.tla` inputs.
 
 ### Lean 4 proofs
 
 Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`:
 
 ```sh
-<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+<skill dir>/scripts/statechart FILE.lean THEOREM --trusted [--view FILE] [--tactics] [--out DIR]
 ```
 
 - `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and non-theorem definitions exit 2.
@@ -46,6 +46,12 @@ Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` fil
 - `--config` applies only to TLA+ specs and exits 2 on `.lean` inputs.
 - Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then a pinned `mise` `http:lean` install for `v4.34.1`. Every resolved binary must report `v4.34.1`. Any other pin or version exits 2.
 - Runs on a Lake package call `lake setup-file` in place. `lake setup-file` writes the gitignored `.lake/` folder and may create `lake-manifest.json` when the package has none. Copy the Lake package into a temporary folder first so `.lake/` stays out of your checkout.
+
+### Trusted inputs
+
+A Lean run executes the package's code (`lake` and elaboration), `--view` imports a JavaScript module, and TLC runs Java override classes found beside a TLA+ spec (`.class` files or a `tlc2` folder). All run with your user's files and credentials. Without `--trusted`, the command exits 2 on a `.lean` input, a `--view`, or a spec folder with such classes, before anything from the input runs.
+
+Pass `--trusted` only for code the user trusts (their own, a repo they named as trusted, or a view you wrote yourself), or inside an isolated container or VM without credentials. Never add `--trusted` on your own for third-party code, such as a fork PR or a downloaded package. Ask the user, or do not run it and say so.
 
 ## TLA+ workflow
 
@@ -124,7 +130,7 @@ The compiler enforces three soundness rules:
 
 - Exit `0` means a closed proof that uses at most `propext`, `Classical.choice`, and `Quot.sound`.
 - Exit `1` means an audit finding: `sorry`, a failing step in the target theorem, an open goal, unchecked native code such as `native_decide` or `Lean.ofReduceBool`, or a custom axiom.
-- Exit `2` means invalid arguments, a bad `--view` export or soundness violation, an unsupported Lean pin, a `module`-header file, a missing or ambiguous theorem, or a `checkAxioms` or `checkTree` invariant failure.
+- Exit `2` means invalid arguments, a missing `--trusted`, a bad `--view` export or soundness violation, an unsupported Lean pin, a `module`-header file, a missing or ambiguous theorem, or a `checkAxioms` or `checkTree` invariant failure.
 - Exit `130` or `143` means `SIGINT` or `SIGTERM` stopped the run, killed the worker process group, and wrote nothing.
 
 Tactic extraction elaborates package code, so Lean charts explain proofs and do not replace a standalone build or axiom verification gate.

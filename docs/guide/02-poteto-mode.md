@@ -125,10 +125,10 @@ Each task in its own branch and worktree means no agent stomps another's files. 
 Worktrees accumulate. When disk gets tight, ask:
 
 ```text
-load pstack:poteto-mode what's eating my disk? prune the worktrees that are safe to prune.
+load pstack:poteto-mode what's eating my disk? show me which worktrees I can prune.
 ```
 
-The [Worktree cleanup playbook](../../skills/poteto-mode/playbooks/worktree-cleanup.md) classifies every worktree by merge state, uncommitted work, and which chats still touch it. It deletes only what that evidence clears and pauses for your call on anything holding uncommitted work.
+The [Worktree cleanup playbook](../../skills/poteto-mode/playbooks/worktree-cleanup.md) classifies every worktree by merge state, local files (tracked, untracked, and ignored), lock, and PR state, and searches this profile's session history for worktrees still in use. It removes only the exact paths you pick, and never one that holds local files.
 
 ## Leave it running
 

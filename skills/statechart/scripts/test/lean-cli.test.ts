@@ -38,7 +38,7 @@ for (const name of fs.readdirSync(corpus).sort()) {
     try {
       const out = path.join(tmp, "out");
       const r = runCli({
-        args: [path.join(dir, `${name}.lean`), "main", "--out", out],
+        args: [path.join(dir, `${name}.lean`), "main", "--trusted", "--out", out],
         env: { STATECHART_LEAN_REPLAY: dir },
       });
       const expectedExit = Number(read(path.join(dir, "expected.exit")).trim());
@@ -75,7 +75,7 @@ test("POSIX launcher dispatches .lean files and writes default <short-name>-proo
     fs.writeFileSync(leanPath, "");
     const r = runCli({
       command: [launcher],
-      args: [leanPath, "Clean.main"],
+      args: [leanPath, "Clean.main", "--trusted"],
       env: { STATECHART_LEAN_REPLAY: path.join(corpus, "Clean") },
     });
     assert.equal(r.stderr, "");
@@ -89,7 +89,7 @@ test("POSIX launcher dispatches .lean files and writes default <short-name>-proo
     ]);
 
     const mismatch = runCli({
-      args: [path.join(tmp, "Other.lean"), "wrong_thm", "--out", path.join(tmp, "bad-replay")],
+      args: [path.join(tmp, "Other.lean"), "wrong_thm", "--trusted", "--out", path.join(tmp, "bad-replay")],
       env: { STATECHART_LEAN_REPLAY: path.join(corpus, "Clean") },
     });
     assert.equal(mismatch.status, 2);
@@ -117,7 +117,7 @@ test("lean CLI rejects bad arguments, TLA-only flags, and unsupported lean-toolc
     assert.equal(withConfig.status, 2);
     assert.match(withConfig.stderr, /--config applies only to TLA\+ specs\./);
 
-    const missingView = runCli({ args: [leanPath, "t", "--view", path.join(tmp, "missing.mjs")] });
+    const missingView = runCli({ args: [leanPath, "t", "--trusted", "--view", path.join(tmp, "missing.mjs")] });
     assert.equal(missingView.status, 2);
     assert.match(missingView.stderr, /Cannot find the view file/);
 
@@ -125,12 +125,12 @@ test("lean CLI rejects bad arguments, TLA-only flags, and unsupported lean-toolc
     assert.equal(tlaWithTactics.status, 2);
     assert.match(tlaWithTactics.stderr, /--tactics applies only to Lean files\./);
 
-    const missing = runCli({ args: [path.join(tmp, "Nope.lean"), "t"] });
+    const missing = runCli({ args: [path.join(tmp, "Nope.lean"), "t", "--trusted"] });
     assert.equal(missing.status, 2);
     assert.match(missing.stderr, /Cannot find Lean file/);
 
     fs.writeFileSync(path.join(tmp, "lean-toolchain"), "leanprover/lean4:v4.32.2\n");
-    const badPin = runCli({ args: [leanPath, "t", "--out", path.join(tmp, "out")] });
+    const badPin = runCli({ args: [leanPath, "t", "--trusted", "--out", path.join(tmp, "out")] });
     assert.equal(badPin.status, 2);
     assert.match(badPin.stderr, /Unsupported Lean toolchain v4\.32\.2/);
     assert.equal(fs.existsSync(path.join(tmp, "out")), false);
@@ -149,26 +149,26 @@ test("lean CLI enforces --out safety for non-empty dir, existing file, broken li
     const nonEmpty = path.join(tmp, "nonempty");
     fs.mkdirSync(nonEmpty);
     fs.writeFileSync(path.join(nonEmpty, "keep.txt"), "safe");
-    const rNonEmpty = runCli({ args: [leanPath, "main", "--out", nonEmpty], env: replay });
+    const rNonEmpty = runCli({ args: [leanPath, "main", "--trusted", "--out", nonEmpty], env: replay });
     assert.equal(rNonEmpty.status, 2);
     assert.match(rNonEmpty.stderr, /is not empty\. It has keep\.txt\./);
     assert.equal(read(path.join(nonEmpty, "keep.txt")), "safe");
 
     const fileOut = path.join(tmp, "fileout");
     fs.writeFileSync(fileOut, "keep");
-    const rFile = runCli({ args: [leanPath, "main", "--out", fileOut], env: replay });
+    const rFile = runCli({ args: [leanPath, "main", "--trusted", "--out", fileOut], env: replay });
     assert.equal(rFile.status, 2);
     assert.match(rFile.stderr, /cannot be the output folder/);
 
     const brokenLink = path.join(tmp, "broken");
     fs.symlinkSync(path.join(tmp, "missing-target"), brokenLink);
-    const rLink = runCli({ args: [leanPath, "main", "--out", brokenLink], env: replay });
+    const rLink = runCli({ args: [leanPath, "main", "--trusted", "--out", brokenLink], env: replay });
     assert.equal(rLink.status, 2);
     assert.match(rLink.stderr, /broken link/);
 
     const emptyDir = path.join(tmp, "empty");
     fs.mkdirSync(emptyDir);
-    const rEmpty = runCli({ args: [leanPath, "main", "--out", emptyDir], env: replay });
+    const rEmpty = runCli({ args: [leanPath, "main", "--trusted", "--out", emptyDir], env: replay });
     assert.equal(rEmpty.status, 0);
     assert.ok(fs.existsSync(path.join(emptyDir, "lemmas.mmd")));
   } finally {
@@ -192,7 +192,7 @@ for (const [sig, expectedCode] of [
         `import fs from "node:fs";\nfs.writeFileSync(${JSON.stringify(marker)}, String(process.pid));\nsetInterval(() => {}, 1000);\n`,
       );
       const out = path.join(tmp, "out");
-      const child = spawn(process.execPath, [entryTs, leanPath, "t", "--out", out], {
+      const child = spawn(process.execPath, [entryTs, leanPath, "t", "--trusted", "--out", out], {
         stdio: ["ignore", "pipe", "pipe"],
         env: { ...process.env, STATECHART_LEAN_EXTRACT_CMD: fakeExtractor },
       });
@@ -242,7 +242,7 @@ test("LEAN_SYSROOT rejects mismatched Lean versions before running Extract.lean"
     const leanFile = path.join(tmp, "T.lean");
     fs.writeFileSync(leanFile, "theorem t : True := trivial\n");
     const r = runCli({
-      args: [leanFile, "t", "--out", path.join(tmp, "out")],
+      args: [leanFile, "t", "--trusted", "--out", path.join(tmp, "out")],
       env: { LEAN_SYSROOT: path.join(tmp, "fake-sysroot") },
     });
     assert.equal(r.status, 2);
@@ -299,7 +299,7 @@ test("lean CLI supports --tactics and --view and exits 2 when a view tries to hi
     const cleanLean = path.join(corpus, "Clean", "Clean.lean");
     const tacticsOut = path.join(tmp, "tactics");
     const rTactics = runCli({
-      args: [cleanLean, "main", "--tactics", "--out", tacticsOut],
+      args: [cleanLean, "main", "--trusted", "--tactics", "--out", tacticsOut],
       env: { STATECHART_LEAN_REPLAY: path.join(corpus, "Clean") },
     });
     assert.equal(rTactics.stderr, "");
@@ -318,7 +318,7 @@ test("lean CLI supports --tactics and --view and exits 2 when a view tries to hi
     );
     const viewOut = path.join(tmp, "viewed");
     const rView = runCli({
-      args: [cleanLean, "main", "--view", viewFile, "--out", viewOut],
+      args: [cleanLean, "main", "--trusted", "--view", viewFile, "--out", viewOut],
       env: { STATECHART_LEAN_REPLAY: path.join(corpus, "Clean") },
     });
     assert.equal(rView.stderr, "");
@@ -343,7 +343,7 @@ test("lean CLI supports --tactics and --view and exits 2 when a view tries to hi
       args: [
         path.join(corpus, "WithSorry", "WithSorry.lean"),
         "main",
-        "--view",
+        "--trusted", "--view",
         badView,
         "--out",
         badOut,
@@ -353,6 +353,32 @@ test("lean CLI supports --tactics and --view and exits 2 when a view tries to hi
     assert.equal(rBad.status, 2);
     assert.match(rBad.stderr, /tried to hide .*bad_helper.*unproven gap \(sorry\)/);
     assert.equal(fs.existsSync(badOut), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("a Lean run without --trusted exits 2 before lean or lake runs", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-lean-untrusted-"));
+  try {
+    const marker = path.join(tmp, "ran");
+    const bin = path.join(tmp, "sysroot", "bin");
+    fs.mkdirSync(bin, { recursive: true });
+    for (const tool of ["lean", "lake"])
+      fs.writeFileSync(path.join(bin, tool), `#!/bin/sh\n: > ${JSON.stringify(marker)}\n`, {
+        mode: 0o755,
+      });
+    const leanFile = path.join(tmp, "T.lean");
+    fs.writeFileSync(leanFile, "theorem t : True := trivial\n");
+    const out = path.join(tmp, "out");
+    const r = runCli({
+      args: [leanFile, "t", "--out", out],
+      env: { LEAN_SYSROOT: path.join(tmp, "sysroot") },
+    });
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /A Lean run executes code[^\n]*Pass --trusted only for code you trust/);
+    assert.equal(fs.existsSync(marker), false);
+    assert.equal(fs.existsSync(out), false);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

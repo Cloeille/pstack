@@ -380,7 +380,7 @@ async function answer(c: Case) {
         dir,
       );
     const [viewed, plain] = await Promise.all([
-      compile(c.view === undefined ? [] : ["--view", "view.mjs"]),
+      compile(c.view === undefined ? [] : ["--trusted", "--view", "view.mjs"]),
       plainAnswers(dir, c),
     ]);
     const refused =

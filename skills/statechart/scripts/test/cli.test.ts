@@ -41,7 +41,7 @@ function run(
     [
       ...entry,
       path.join(dir, `${name}.tla`),
-      ...(fs.existsSync(view) ? ["--view", view] : []),
+      ...(fs.existsSync(view) ? ["--trusted", "--view", view] : []),
       "--out",
       out,
       ...args,
@@ -262,7 +262,7 @@ function startCommand(
     [
       path.join(here, "../statechart.ts"),
       path.join(dir, `${name}.tla`),
-      ...(fs.existsSync(view) ? ["--view", view] : []),
+      ...(fs.existsSync(view) ? ["--trusted", "--view", view] : []),
       "--out",
       path.join(parent, "out"),
     ],
@@ -355,6 +355,7 @@ function sleepyJava(fakes: string) {
   fs.writeFileSync(
     java,
     `#!/usr/bin/env node\nimport fs from "node:fs";\n` +
+      `if (process.argv[2] === "-version") { console.error('openjdk version "21"'); process.exit(0); }\n` +
       `process.on("SIGTERM", () => {});\n` +
       `fs.writeFileSync(${JSON.stringify(pidFile)}, String(process.pid));\n` +
       `setTimeout(() => {}, 60_000);\n`,
@@ -515,6 +516,10 @@ fs.open(dot, "w", (error, fd) => {
       `#!/usr/bin/env node
 import { spawn, spawnSync } from "node:child_process";
 const args = process.argv.slice(2);
+if (args[0] === "-version") {
+  console.error('openjdk version "21"');
+  process.exit(0);
+}
 const dot = args[args.indexOf("-dump") + 2] + ".dot";
 spawnSync("mkfifo", [dot]);
 const command = spawnSync("ps", ["-o", "ppid=", "-p", String(process.ppid)], { encoding: "utf8" }).stdout.trim();
@@ -725,6 +730,8 @@ syncBuiltinESMExports();
 `,
   );
   const java = path.join(tmp, "java");
+  // Answers the version check, then removes itself so the real run cannot start.
+  fs.writeFileSync(java, `#!/bin/sh\necho 'openjdk version "21"' >&2\nrm "$0"\n`, { mode: 0o755 });
   const spec = path.join(corpus, "Login", "Login.tla");
   const r = run(path.dirname(spec), {
     java,
@@ -1342,3 +1349,56 @@ test("TYPE and TYPE_CONSTRAINT are config keywords, as in TLC", () => {
   assert.match(r.configs.ChartRun, /^TYPE TypeOK$/m);
   assert.match(r.configs.ChartRun, /^TYPE_CONSTRAINT TypeOK$/m);
 });
+
+for (const [what, script, why] of [
+  ["a missing Java", undefined, /spawn .*ENOENT/],
+  ["a Java older than 11", `#!/bin/sh\necho 'java version "1.8.0_402"' >&2\n`, /it is Java 8/],
+  ["a Java that fails", "#!/bin/sh\necho broken >&2\nexit 1\n", /broken/],
+] as const) {
+  test(`${what} exits 2, says how to fix it, and writes nothing`, () => {
+    const java = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "statechart-java-")), "java");
+    if (script !== undefined) fs.writeFileSync(java, script, { mode: 0o755 });
+    const r = run(path.join(corpus, "Login"), { java });
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, why);
+    assert.match(r.stderr, /Install Java 11 or later, or set JAVA/);
+    assert.equal(fs.existsSync(r.out), false);
+  });
+}
+
+test("--view without --trusted exits 2 before the view module runs", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-untrusted-"));
+  const marker = path.join(tmp, "ran");
+  const view = path.join(tmp, "view.mjs");
+  fs.writeFileSync(
+    view,
+    `import fs from "node:fs";\nfs.writeFileSync(${JSON.stringify(marker)}, "");\n`,
+  );
+  const spec = path.join(corpus, "Login", "Login.tla");
+  const out = path.join(tmp, "out");
+  const r = spawnSync(
+    process.execPath,
+    [path.join(here, "../statechart.ts"), spec, "--view", view, "--out", out],
+    { encoding: "utf8" },
+  );
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /--view runs the view module as code\. Pass --trusted only for code you trust/);
+  assert.equal(fs.existsSync(marker), false);
+  assert.equal(fs.existsSync(out), false);
+});
+
+for (const planted of ["Login.class", "tlc2/overrides/TLCOverrides.class"]) {
+  test(`${planted} beside the spec needs --trusted`, () => {
+    const dir = copyCase("Login", (d) => {
+      fs.mkdirSync(path.dirname(path.join(d, planted)), { recursive: true });
+      fs.writeFileSync(path.join(d, planted), "");
+    });
+    const refused = run(dir, { view: path.join(dir, "no-view.mjs") });
+    assert.equal(refused.status, 2);
+    assert.match(refused.stderr, /TLC runs the Java classes found beside the spec\. Pass --trusted/);
+    assert.deepEqual(refused.configs, {});
+    assert.equal(fs.existsSync(refused.out), false);
+    const trusted = run(dir, { view: path.join(dir, "no-view.mjs"), args: ["--trusted"] });
+    assert.doesNotMatch(trusted.stderr, /--trusted/);
+  });
+}

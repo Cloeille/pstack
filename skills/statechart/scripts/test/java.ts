@@ -6,6 +6,10 @@ import { plainText } from "../backends/plain-text.ts";
 import { readMessages } from "../frontends/messages.ts";
 
 const args = process.argv.slice(2);
+if (args[0] === "-version") {
+  console.error('openjdk version "21"');
+  process.exit(0);
+}
 const config = args.includes("-config") ? args[args.indexOf("-config") + 1] : undefined;
 const name = config ? path.basename(config, ".cfg") : "sany";
 const dump = args.includes("-dump") ? `${args[args.indexOf("-dump") + 2]}.dot` : undefined;

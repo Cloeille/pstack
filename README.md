@@ -105,7 +105,24 @@ Append an instruction after the command: `/how how does auth work in this repo`
 
 Skills are also loadable programmatically via `skill_view(name='pstack:<skill>')`.
 
+## What it reads, runs and changes
+
+The plugin is skills only. Loading it runs nothing: no network calls, background processes, tools, or hooks. What follows happens when an agent follows one of its skills, with your user's permissions.
+
+- **Setup** (`setup-pstack`) reads `config.yaml` and the cached provider model lists, and writes `delegation` settings. With your agreement it installs or enables the `advanced-delegation` plugin. It writes no route list that holds a credential.
+- **Session history.** `automate-me`, `correct`, `no-prose`, `recall`, `reflect`, `show-me-your-work`, and the `eval`, `session-pickup` and `worktree-cleanup` playbooks read the current profile's session history through `session_search`.
+- **Memory and connected sources.** `recall` searches your memory provider, if you run one, and can query connected MCP sources. `reflect` searches the provider and, after you approve, stores facts in it or edits skills in your profile. It lists backlog items for you and files no issue itself.
+- **Acting without asking.** `poteto-mode` treats reversible work and external actions such as team chat and ticket updates as allowed, and asks before irreversible writes.
+- **Project code** is run only from sources you trust, otherwise in an isolated container or VM without credentials, or not at all.
+- **Worktree cleanup.** The audit is read-only apart from a `git fetch` of the base branch, and reads pull request states with `origin` or `gh`. Removal takes the exact paths you picked, refuses anything with local files, and never uses `--force`.
+- **watch-pr** runs `bun install --frozen-lockfile` in its own folder on first use, then reads pull requests with `gh`.
+- **statechart** needs Java 11 or newer already installed. `mise` downloads `tla2tools.jar`, and Lean when none is found, both pinned by sha256. Lean mode runs the project's code and writes `.lake/`. Lean runs, view modules and Java overrides need `--trusted`.
+- **show-me-your-work** appends to a local TSV decision log.
+- **Git and schedules.** `opening-a-pr`, `babysit`, `autopilot-full`, `autopilot-stack` and `automate-me` push branches or open pull requests. `autopilot-full` force-pushes its own branches with `--force-with-lease`. `autopilot-full` and `shipping` squash-merge pull requests. Some long-run playbooks arm `cronjob` jobs.
+
 ## Install
+
+pstack needs Hermes 0.22.5 or newer (`requires_hermes` in `plugin.yaml`).
 
 Symlink or copy into your Hermes profile plugins directory:
 

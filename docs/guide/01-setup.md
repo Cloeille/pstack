@@ -6,10 +6,10 @@ In this page you install the plugin, pick which models pstack uses, and run your
 
 ## Install the plugin
 
-Install via the Hermes CLI:
+pstack needs Hermes 0.22.5 or newer. Install it with the Hermes CLI:
 
 ```text
-hermes plugin add pstack
+hermes plugins install pstack --enable
 ```
 
 Hermes confirms the plugin is installed.

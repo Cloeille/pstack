@@ -125,10 +125,14 @@ The [release notes]($SELF/releases/tag/$VERSION) list the changes since the prev
 
 - Markdown skills plus a stdlib-only loader that reads each \`SKILL.md\` it registers.
 - Nothing runs at load time: no network calls, no background processes, no credentials, no telemetry.
+- Requires Hermes 0.22.5 or newer.
+- \`setup-pstack\` reads \`config.yaml\` and the model cache and writes \`delegation\` settings. It writes no route list that holds a credential.
+- Some skills read the current profile's session history (\`session_search\`) and the memory provider. README, "What it reads, runs and changes", lists them, along with the playbooks that push, merge or schedule jobs.
 - Helper scripts the agent runs only on the user's request:
   - \`skills/show-me-your-work/scripts/log.sh\` appends rows to a local TSV decision log.
   - \`skills/poteto-mode/scripts/\` (watch-pr, TypeScript, Bun) runs \`bun install --frozen-lockfile\` against the committed \`bun.lock\` on first use, then reads PR state via \`gh\`.
-  - \`skills/statechart/scripts/\` fetches Java (\`temurin-25\`) and \`tla2tools.jar\` v1.7.4 from the official TLA+ GitHub release via \`mise\`, pinned by sha256 (rule 17), unless \`TLA2TOOLS\` and \`JAVA\` are set.
+  - \`skills/poteto-mode/scripts/worktree-audit.sh\` is read-only apart from fetching the base branch. \`worktree-remove.sh\` removes only worktrees named by exact path, refuses any with tracked, untracked or ignored files, and never uses \`--force\`.
+  - \`skills/statechart/scripts/\` uses the installed Java (\`JAVA\` or \`java\`, 11 or newer) and installs none. \`mise\` downloads \`tla2tools.jar\` v1.7.4 (unless \`TLA2TOOLS\` is set) and, when none is found, Lean, pinned by sha256 (rule 17). Lean runs, view modules and Java overrides run input code and need \`--trusted\`.
 - No binaries, archives or bytecode in the tree. No self-updating code.
 
 ## Type of Change

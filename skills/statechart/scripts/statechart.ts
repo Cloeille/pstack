@@ -8,8 +8,8 @@ import { killGroup } from "./kill.ts";
 import { shortName } from "./lean/ir.ts";
 import { messageOf } from "./run.ts";
 
-const USAGE = `Usage: statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
-       statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+const USAGE = `Usage: statechart SPEC.tla [--config FILE] [--view FILE] [--trusted] [--out DIR]
+       statechart FILE.lean THEOREM --trusted [--view FILE] [--tactics] [--out DIR]
 
 Checks SPEC.tla with TLC and draws its state graph as Mermaid, or elaborates FILE.lean and
 compiles THEOREM's lemma dependency graph and proof tree to Mermaid flowcharts.
@@ -20,6 +20,9 @@ compiles THEOREM's lemma dependency graph and proof tree to Mermaid flowcharts.
                  object for regions. colors gives each group blue, orange, purple, yellow,
                  teal, tan, or pink.
                  Lean exports: title, lemma(info), group(info), branch(info), caseLabel(tag, info).
+  --trusted      Required for FILE.lean, for --view, and for a spec folder that holds .class files
+                 or a tlc2 folder, which all run code from the input. Pass it only for code you
+                 trust, or inside an isolated container or VM.
   --tactics      Show raw Lean tactic lines inside proof-tree boxes (Lean only).
   --out DIR      Output folder (must be new or empty).
                  TLA+ default: SPEC-chart. Lean default: <short-theorem>-proof beside FILE.lean.
@@ -55,6 +58,12 @@ type ParsedCommand =
 
 const sanitizeDirName = (name: string) => name.replace(/[^A-Za-z0-9._-]+/g, "_");
 
+// TLC loads a module's Java override from the spec folder: NAME.class, or classes under tlc2/.
+function hasJavaOverrides(folder: string) {
+  if (!fs.existsSync(folder)) return false;
+  return fs.readdirSync(folder).some((name) => name === "tlc2" || name.endsWith(".class"));
+}
+
 let command: ParsedCommand;
 try {
   const args = parseArgs({
@@ -64,6 +73,7 @@ try {
       view: { type: "string" },
       out: { type: "string" },
       tactics: { type: "boolean" },
+      trusted: { type: "boolean" },
     },
   });
   const flags = args.values;
@@ -92,6 +102,17 @@ try {
     const out = flags.out ?? specFile.replace(/\.tla$/, "-chart");
     command = { mode: "tla", specFile, configFile, viewFile: flags.view, out };
   }
+  const runsCode = isLean
+    ? "A Lean run executes code from the Lean package"
+    : flags.view !== undefined
+      ? "--view runs the view module as code"
+      : hasJavaOverrides(path.dirname(path.resolve(command.mode === "tla" ? command.specFile : ".")))
+        ? "TLC runs the Java classes found beside the spec"
+        : undefined;
+  if (runsCode && flags.trusted !== true)
+    throw new Error(
+      `${runsCode}. Pass --trusted only for code you trust, or inside an isolated container or VM.`,
+    );
 } catch (error) {
   console.error(`${messageOf(error)}\n\n${USAGE}`);
   process.exit(2);

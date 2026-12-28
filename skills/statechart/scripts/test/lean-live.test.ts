@@ -15,7 +15,7 @@ const read = (file: string) => fs.readFileSync(file, "utf8");
 const skipLive = !process.env.LEAN_SYSROOT;
 
 function runLiveCli(file: string, theorem: string, out: string) {
-  return spawnSync(process.execPath, [entryTs, file, theorem, "--out", out], {
+  return spawnSync(process.execPath, [entryTs, file, theorem, "--trusted", "--out", out], {
     encoding: "utf8",
     env: process.env,
   });

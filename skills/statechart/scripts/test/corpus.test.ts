@@ -25,7 +25,7 @@ for (const name of fs.readdirSync(corpus)) {
       [
         path.join(here, "../statechart.ts"),
         path.join(dir, `${name}.tla`),
-        ...(fs.existsSync(view) ? ["--view", view] : []),
+        ...(fs.existsSync(view) ? ["--trusted", "--view", view] : []),
         "--out",
         out,
       ],
@@ -65,7 +65,7 @@ test("a spec in a folder whose name is not ASCII checks under the POSIX locale",
     [
       path.join(here, "../statechart.ts"),
       path.join(dir, "Login.tla"),
-      "--view",
+      "--trusted", "--view",
       path.join(dir, "view.mjs"),
       "--out",
       out,

@@ -33,6 +33,7 @@ Everything a `terminal` command prints enters the conversation and goes to the m
 - Do not read `config.yaml`, `.env`, `auth.json`, or any other file under the Hermes home yourself. Only the step 6 script reads `config.yaml`, in memory.
 - Never print the output of a `--raw` read. Only the step 1 route summary reads it, and it prints no keys.
 - Do not trace or debug the step 6 script, for example by adding prints or running it under `bash -x`.
+- Never put a key in a command argument. Step 6 refuses to write a route list that holds one.
 - Never write an `api_key` into a pstack route. Use a provider configured in Hermes, which keeps its key in `.env` or `auth.json`. For an endpoint that needs its own key, ask the user to add that route with `hermes delegation config`.
 
 ## Steps
@@ -99,7 +100,7 @@ Then pick the branch for the backend:
 - **`delegation.backend` is `model_map`.** Routes are on. Go to step 4 with routes.
 - **Any other backend.** Offer model routes once with `clarify`. The choices are to map pstack roles to models, or to keep one delegate model. Say what accepting does to the plugin. When the plugin is installed but disabled, say so, because the user may have disabled it on purpose. Tell the user that one delegate model is a supported setup. On decline, go to step 4 without routes.
 
-Turn the plugin on only after the user agrees. Match the state from step 1. When it is enabled, do nothing. When it is installed but disabled, run `hermes plugins enable advanced-delegation`. When it is absent, check that `hermes --version` is 0.22.5 or newer, then run `hermes plugins install advanced-delegation --enable`. On an older Hermes, say so and go to step 4 without routes. After an enable or install, run the plugin line from step 1 again. Continue with routes only when it starts with `enabled`. Otherwise tell the user what failed and go to step 4 without routes.
+Turn the plugin on only after the user agrees. Match the state from step 1. When it is enabled, do nothing. When it is installed but disabled, run `hermes plugins enable advanced-delegation`. When it is absent, run `hermes plugins install advanced-delegation --enable`. After an enable or install, run the plugin line from step 1 again. Continue with routes only when it starts with `enabled`. Otherwise tell the user what failed and go to step 4 without routes.
 
 ### 4. Ask for a budget
 
@@ -129,6 +130,8 @@ When a typed answer names a model the step 2 list does not show, or names no pro
 
 **With routes.** `options` is one list, and `hermes config set` replaces it whole. The merge must start from what the user wrote. `hermes config get` masks keys such as `api_key`. With `--raw`, it expands `${VAR}` references into the keys they point at. A write of either output destroys the user's keys or moves them out of `.env`. Run the script below in one `terminal` call. It reads the route list from `config.yaml` with PyYAML and holds it only in memory. It never prints the list, and it captures the output of `hermes config set`, which echoes keys unmasked.
 
+`hermes config set` takes the new list as a command-line argument, which other processes on the machine can read. So the script writes nothing when any route in the list carries a credential. It accepts only the keys `name`, `description`, `provider`, `model`, `reasoning_effort`, `base_url`, `daybreak`, `toolsets`, and `instructions`, plus an `api_key` that is exactly a `${VAR}` reference. It refuses a `base_url` that holds an `@` or a `?`. Otherwise it exits and names the routes, never their values. Report that and tell the user to manage routes with `hermes delegation config`. Do not remove, rewrite, or work around a key to get the script through.
+
 Fill in two values first. `PSTACK_ROUTES` is the JSON list of the pstack routes the user chose. `SWITCH_BACKEND` is `True` when step 1 showed a backend other than `model_map`, else `False`. Each pstack route is an object with these keys:
 
 - `name`, exactly as in the table.
@@ -138,7 +141,7 @@ Fill in two values first. `PSTACK_ROUTES` is the JSON list of the pstack routes 
 
 ```bash
 python3 - <<'PY'
-import json, subprocess, sys
+import json, re, subprocess, sys
 
 try:
     import yaml
@@ -155,10 +158,31 @@ def config(*args):
 
 if not PSTACK_ROUTES:
     sys.exit("no pstack routes to write")
-with open(config("path").stdout.strip()) as f:
-    raw = yaml.safe_load(f) or {}
+try:
+    with open(config("path").stdout.strip()) as f:
+        raw = yaml.safe_load(f) or {}
+except (OSError, yaml.YAMLError):
+    sys.exit("config.yaml could not be read, so no route was written")
 model_map = ((raw.get("delegation") or {}).get("backends") or {}).get("model_map") or {}
 routes = [r for r in model_map.get("options") or [] if not str(r.get("name", "")).startswith("pstack-")] + PSTACK_ROUTES
+
+SAFE_KEYS = {"name", "description", "provider", "model", "reasoning_effort", "base_url", "daybreak", "toolsets", "instructions"}
+
+def safe(route):
+    for key, value in route.items():
+        if key == "api_key":
+            if not re.fullmatch(r"\$\{[A-Za-z_][A-Za-z0-9_]*\}", str(value)):
+                return False
+        elif key not in SAFE_KEYS:
+            return False
+        elif key == "base_url" and ("@" in str(value) or "?" in str(value)):
+            return False
+    return True
+
+unsafe = [str(r.get("name", "(unnamed)")) for r in routes if not safe(r)]
+if unsafe:
+    sys.exit("no route was written. These routes hold a credential or an unknown key: "
+             + ", ".join(unsafe) + ". Manage routes with `hermes delegation config`.")
 
 writes = [("delegation.backends.model_map.options", json.dumps(routes))]
 if SWITCH_BACKEND:

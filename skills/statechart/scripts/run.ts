@@ -66,7 +66,6 @@ export function* fileLines(file: string) {
 
 const TLC_TOOL =
   "http:tla2tools[url=https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar,checksum=sha256:936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88]@1.7.4";
-const JAVA_TOOL = "java@temurin-25";
 export const PINNED_FLAGS = ["-workers", "1", "-fp", "0", "-lncheck", "final"];
 const SANY_ERRORS = /^\*\*\* ?(?:Errors|Abort messages|Parse Error)/m;
 
@@ -183,26 +182,39 @@ const runToFiles = (
     });
   });
 
+async function findJava(cwd: string) {
+  const java = process.env.JAVA || "java";
+  const r = await runChild(java, ["-version"], { cwd, env: process.env });
+  const found = /version "(\d+)(?:\.(\d+))?/.exec(`${r.stderr}\n${r.stdout}`);
+  const major = found ? Number(found[1] === "1" ? found[2] : found[1]) : 0;
+  if (r.status === 0 && major >= 11) return java;
+  const why =
+    r.status !== 0
+      ? (r.error?.message ?? (r.stderr.trim() || `exit ${r.status}`))
+      : found
+        ? `it is Java ${major}`
+        : "it reports no version";
+  throw new Error(
+    `Cannot use Java "${java}": ${why}. Install Java 11 or later, or set JAVA to its java binary.`,
+  );
+}
+
 async function findTlc(cwd: string) {
-  const { TLA2TOOLS, JAVA } = process.env;
-  if (TLA2TOOLS) return { jar: TLA2TOOLS, java: JAVA || "java" };
+  const java = await findJava(cwd);
+  const { TLA2TOOLS } = process.env;
+  if (TLA2TOOLS) return { jar: TLA2TOOLS, java };
   const mise = (...args: string[]) =>
     runChild("mise", args, { cwd, env: { ...process.env, MISE_CEILING_PATHS: cwd } });
-  const where = () =>
-    Promise.all([mise("where", TLC_TOOL), mise("which", "java", "--tool", JAVA_TOOL)]);
-  let found = await where();
-  if (found.some((r) => r.status !== 0)) {
-    const r = await mise("install", JAVA_TOOL, TLC_TOOL);
+  let found = await mise("where", TLC_TOOL);
+  if (found.status !== 0) {
+    const r = await mise("install", TLC_TOOL);
     if (r.status !== 0)
       throw new Error(
-        `Cannot find TLC: mise install failed: ${r.error?.message ?? r.stderr.trim()}\nOr set TLA2TOOLS to the path of tla2tools.jar, and JAVA to a java binary (Java 11 or later).`,
+        `Cannot find TLC: mise install failed: ${r.error?.message ?? r.stderr.trim()}\nOr set TLA2TOOLS to the path of tla2tools.jar.`,
       );
-    found = await where();
+    found = await mise("where", TLC_TOOL);
   }
-  return {
-    jar: path.join(found[0].stdout.trim(), "tla2tools.jar"),
-    java: JAVA || found[1].stdout.trim(),
-  };
+  return { jar: path.join(found.stdout.trim(), "tla2tools.jar"), java };
 }
 
 const exitClass = (status: number | null) =>

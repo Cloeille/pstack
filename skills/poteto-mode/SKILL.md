@@ -27,6 +27,7 @@ These triggers fire before you write anything. No exceptions. The Principles sec
 |---------|--------|
 | Your first message on a task | Tell the user, in your own words, their goal, the problem they are solving, and, if the task ships a change, the smallest change you expect to meet it. Don't wait for confirmation. If the evidence rules out the change they asked for, show it and stop. Restate the goal in each subagent brief, in each PR's `## Why`, and at the top of each final report, except after a fully specified one-line edit. |
 | Starting any `delegate_task` subagent | The first line of its brief is `Read <abs path of this skill folder>/worker.md before anything else.` The operator's rules live in skills that only load on request, so they reach a subagent no other way. Keep the rest of the brief to the goal and the task. |
+| Running a repo's code, tests, install scripts, or a PR's branch | The source must be trusted by the user: their own repo, or one they named as trusted. Otherwise run it only in an isolated container or VM without credentials, or do not run it and say so. A fork PR counts as untrusted. |
 | Any code produced | Name the data shape before writing logic. Types first, functions second. |
 | A fork you could settle by running something | Prototype it per `skill_view(name='pstack:poteto-mode', file_path='playbooks/prototype.md')` instead of asking. |
 | Code crossing a function/module boundary | `skill_view(name='pstack:architect')`. Design the seam. |
@@ -140,7 +141,7 @@ Match the task to a playbook. Load it before starting work, and copy its steps i
 | Opening a PR | End of every other playbook: commits, title, body, ready for review. | `skill_view(name='pstack:poteto-mode', file_path='playbooks/opening-a-pr.md')` |
 | Figure it out | Large, cross-cutting, or unattended work, or no playbook fits. Designs one run. | `skill_view(name='pstack:poteto-mode', file_path='playbooks/figure-it-out.md')` |
 
-**References.** Babysit and Autopilot-full triage bot review comments per `skill_view(name='pstack:poteto-mode', file_path='references/bugbot-triage.md')`. Shipped helper scripts (`scripts/watch-pr/watch-pr`, `scripts/worktree-audit.sh`) live in this skill's folder, the same folder as `worker.md`. Run them from there with `terminal`. `watch-pr` needs `bun`.
+**References.** Babysit and Autopilot-full triage bot review comments per `skill_view(name='pstack:poteto-mode', file_path='references/bugbot-triage.md')`. Shipped helper scripts (`scripts/watch-pr/watch-pr`, `scripts/worktree-audit.sh`, `scripts/worktree-remove.sh`) live in this skill's folder, the same folder as `worker.md`. Run them from there with `terminal`. `watch-pr` needs `bun`.
 
 **Figure it out.** Large, cross-cutting, or unattended work, or a task no playbook fits, routes to `pstack:figure-it-out`. It designs one rigorous run, including a whole program such as a migration across many packages.
 

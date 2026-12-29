@@ -11,6 +11,8 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 # TDD Bug Fix
 
 When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.

@@ -11,6 +11,8 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 # Foundational Thinking
 
 Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.

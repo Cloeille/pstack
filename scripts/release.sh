@@ -51,6 +51,8 @@ else
     exit 0
   fi
   python3 scripts/check_refs.py
+  python3 scripts/check_drift.py
+  python3 scripts/check_house.py
   run git tag -a "$VERSION" -m "$VERSION" "$SHA"
   run git push origin "refs/tags/$VERSION"
 fi
@@ -127,7 +129,7 @@ The [release notes]($SELF/releases/tag/$VERSION) list the changes since the prev
 - Nothing runs at load time: no network calls, no background processes, no credentials, no telemetry.
 - Requires Hermes 0.22.5 or newer.
 - \`setup-pstack\` reads \`config.yaml\` and the model cache and writes \`delegation\` settings. It writes no route list that holds a credential.
-- Some skills read the current profile's session history (\`session_search\`) and the memory provider. README, "What it reads, runs and changes", lists them, along with the playbooks that push, merge or schedule jobs.
+- Some skills read the current profile's session history (\`session_search\`). README, "What it reads, runs and changes", lists them, along with the playbooks that push, merge or schedule jobs.
 - Helper scripts the agent runs only on the user's request:
   - \`skills/show-me-your-work/scripts/log.sh\` appends rows to a local TSV decision log.
   - \`skills/poteto-mode/scripts/\` (watch-pr, TypeScript, Bun) runs \`bun install --frozen-lockfile\` against the committed \`bun.lock\` on first use, then reads PR state via \`gh\`.

@@ -2,14 +2,6 @@
 name: triage-issue-reports
 description: Triage Slack issue reports with one thread-only verdict, evidence review, cause-aware routing, tracker dedupe, and fail-closed ticket creation. Use only from the configured Benny triage automation.
 disable-model-invocation: true
-version: 0.1.0
-author: poteto (Hermes adaptation)
-license: MIT
-platforms: [linux, macos, windows]
-metadata:
-  hermes:
-    tags: [automation, benny]
-    related_skills: []
 ---
 
 # Triage issue reports
@@ -28,12 +20,12 @@ Load the external Benny configuration supplied by the automation. If the config 
 - Post one substantive verdict. Do not narrate progress.
 - The coordinator is the only Slack poster.
 - Delegated workers return findings only. They must be read-only and receive no Slack credentials or write actions.
-- Every delegate_task brief must forbid `send_message`, `SendSlackMessage`, `chat.postMessage`, and every other Slack write.
+- Every child prompt must forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and every other Slack write.
 - If worker isolation cannot enforce those limits, do the work in the coordinator.
 - Never create an issue that cannot link back to the source thread.
 - Prefer no ticket over a guessed or duplicate ticket.
-- Apply `pstack:principle-separate-before-serializing-shared-state` to source coordinates.
-- Apply `pstack:principle-minimize-reader-load` and `unslop` skills to the final verdict.
+- Apply pstack's `pstack:principle-separate-before-serializing-shared-state` to source coordinates.
+- Apply pstack's `pstack:principle-minimize-reader-load` and `unslop` skills to the final verdict.
 
 ## 1. Freeze source coordinates
 
@@ -76,7 +68,7 @@ Use evidence already in the thread before asking the reporter for more.
 
 ## 3. Trace cause before routing
 
-Do a bounded source and history pass before choosing an owner or destination. Trace the path from the reported action to the observed result. Use `pstack:why` when the report looks like a regression or touches defensive code.
+Do a bounded source and history pass before choosing an owner or destination. Trace the path from the reported action to the observed result. Use the `pstack:why` skill when the report looks like a regression or touches defensive code.
 
 1. Identify the likely code path from the reported action to the observed result.
 2. Check whether the visible symptom belongs to that code path or a dependency below it.

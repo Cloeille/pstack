@@ -1,16 +1,17 @@
 ---
 name: benchmark-checklist
-description: Vet benchmark evidence before reporting a result.
-version: 1.0.0
-author: poteto (original Cursor plugin)
+description: "Vet benchmark evidence before reporting a result."
+version: 0.1.0
+author: poteto (Hermes adaptation)
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [performance, measurement]
-    related_skills: [principle-explain-the-number]
+    tags: [engineering, workflow]
+    related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
 
 # Benchmark checklist
 
@@ -22,7 +23,7 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 
 - Write down the claim you expect to make, in the words you would ship ("export is 30% faster at p50 on the 60k-row dataset"). The questions test that sentence.
 - Read the measurement script. Note what it times, counts, and ignores.
-- Check the load average with `uptime` and the core count with `nproc` (run both with `terminal`). If the machine is busy, find out what is running. If you cannot stop it, interleave the sides so both see the same noise, and say so in the report.
+- Check the load average with `uptime` and the core count with `nproc`. If the machine is busy, find out what is running. If you cannot stop it, interleave the sides so both see the same noise, and say so in the report.
 
 ## The questions
 
@@ -43,5 +44,5 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 
 ## Other perf material
 
-- Vet the `perf-issue` playbook's baseline before the playbook plans from it, and every number after that.
-- Vet the `hillclimb` playbook's harness before it is frozen. The frozen harness then prints error and work counts, so each keep-or-revert checks questions 4 and 7 for free.
+- Vet the **Perf issue** playbook's baseline before the playbook plans from it, and every number after that.
+- Vet the **Hillclimb** playbook's harness before it is frozen. The frozen harness then prints error and work counts, so each keep-or-revert checks questions 4 and 7 for free.

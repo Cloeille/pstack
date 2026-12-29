@@ -11,6 +11,8 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 # Sequence work into verifiable units
 
 Order work as small units that each end in a state you can check, and do not advance until the current one is green.

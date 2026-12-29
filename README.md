@@ -1,12 +1,12 @@
 # pstack - Hermes Plugin
 
-Poteto's engineering rigor stack, adapted for [Hermes Agent](https://hermes-agent.nousresearch.com).
+pstack by [poteto](https://x.com/poteto) (Lauren Tan), adapted for [Hermes Agent](https://hermes-agent.nousresearch.com).
 
-Fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (Meta/Netflix, React core team). Originally built as a Cursor plugin, adapted here for Hermes Agent with native skills, delegate_task orchestration, and playbook routing.
+Fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack). The skills keep upstream's text. Only what Hermes needs is different, and [`ADAPTATIONS.yaml`](ADAPTATIONS.yaml) lists each difference with its reason.
 
 ## What it does
 
-One orchestrator skill (`poteto-mode`) routes tasks to playbooks. Supporting skills cover exploration, design, review, delegation, cleanup, memory, teaching, verification, and workflow.
+One orchestrator skill (`poteto-mode`) routes tasks to playbooks. Supporting skills cover exploration, design, review, delegation, cleanup, teaching, verification, and workflow.
 
 | Skill | Purpose |
 |-------|---------|
@@ -32,7 +32,7 @@ One orchestrator skill (`poteto-mode`) routes tasks to playbooks. Supporting ski
 
 ## Playbooks
 
-Loaded via `skill_view(name='pstack:poteto-mode', file_path='playbooks/<name>.md')`. 23 in all:
+Loaded via `skill_view(name='pstack:poteto-mode', file_path='playbooks/<name>.md')`. 22 in all:
 
 - `investigation.md` - read-only question, trace behavior
 - `bug-fix.md` - reproduce, root-cause, fix with evidence
@@ -56,7 +56,6 @@ Loaded via `skill_view(name='pstack:poteto-mode', file_path='playbooks/<name>.md
 - `multi-phase-plan.md` - written plan for work that spans stacked PRs
 - `worktree-cleanup.md` - reclaim disk from merged or abandoned worktrees
 - `opening-a-pr.md` - open a ready PR from small commits
-- `figure-it-out.md` - large or cross-cutting work, design your own workflow
 
 ## Guide
 
@@ -75,33 +74,27 @@ Read the guide in order the first time. After that, each page stands alone.
 
 ## Slash commands
 
-Add the plugin's skills directory to `skills.external_dirs` so each skill registers as a slash command:
-
-```bash
-hermes config set skills.external_dirs '["plugins/pstack/skills"]'
-```
-
-Then in any chat session:
+Hermes registers each skill as `/pstack:<skill>`. In any chat session:
 
 | Command | What it does |
 |---------|--------------|
-| `/poteto-mode` | Load the orchestrator (task routing, principles, delegation). |
-| `/poteto-help` | Ask how pstack works or which skill fits. Returns an answer and a prompt, starts no work. |
-| `/how` | Codebase exploration. "How does X work?" |
-| `/architect` | Design types and boundaries before building. |
-| `/arena` | Fan out N attempts at one task, pick a base, graft the best. |
-| `/interrogate` | Adversaries break a change; only run-proven findings survive. |
-| `/swarm` | Fan out parallel workers. |
-| `/unslop` | Strip AI writing patterns from prose. |
-| `/setup-pstack` | Pick the delegate models and reasoning budget. |
-| `/reframe` | Learn the expert words for what you're building, with checked sources, and rewrite your description with them. |
-| `/correct` | Mine history for repeated agent mistakes and fix each in the repo, not in the prompt. |
-| `/no-prose` | Audit agent-facing docs, rules, and skills, move enforceable claims into checks, and prune the rest by blinded ablation. |
-| `/ketchup` | Catch up on this chat in plain words, with every pending call listed. |
-| `/ketchup-video` | The same catch-up as a short subtitled video. |
-| `/statechart` | Draw a TLA+ model or Lean 4 proof as a checked Mermaid statechart. |
+| `/pstack:poteto-mode` | Load the orchestrator (task routing, principles, delegation). |
+| `/pstack:poteto-help` | Ask how pstack works or which skill fits. Returns an answer and a prompt, starts no work. |
+| `/pstack:how` | Codebase exploration. "How does X work?" |
+| `/pstack:architect` | Design types and boundaries before building. |
+| `/pstack:arena` | Fan out N attempts at one task, pick a base, graft the best. |
+| `/pstack:interrogate` | Adversaries break a change; only run-proven findings survive. |
+| `/pstack:swarm` | Fan out parallel workers. |
+| `/pstack:unslop` | Strip AI writing patterns from prose. |
+| `/pstack:setup-pstack` | Pick the delegate models and reasoning budget. |
+| `/pstack:reframe` | Learn the expert words for what you're building, with checked sources, and rewrite your description with them. |
+| `/pstack:correct` | Mine history for repeated agent mistakes and fix each in the repo, not in the prompt. |
+| `/pstack:no-prose` | Audit agent-facing docs, rules, and skills, move enforceable claims into checks, and prune the rest by blinded ablation. |
+| `/pstack:ketchup` | Catch up on this chat in plain words, with every pending call listed. |
+| `/pstack:ketchup-video` | The same catch-up as a short subtitled video. |
+| `/pstack:statechart` | Draw a TLA+ model or Lean 4 proof as a checked Mermaid statechart. |
 
-Append an instruction after the command: `/how how does auth work in this repo`
+Append an instruction after the command: `/pstack:how how does auth work in this repo`
 
 Skills are also loadable programmatically via `skill_view(name='pstack:<skill>')`.
 
@@ -110,30 +103,25 @@ Skills are also loadable programmatically via `skill_view(name='pstack:<skill>')
 The plugin is skills only. Loading it runs nothing: no network calls, background processes, tools, or hooks. What follows happens when an agent follows one of its skills, with your user's permissions.
 
 - **Setup** (`setup-pstack`) reads `config.yaml` and the cached provider model lists, and writes `delegation` settings. With your agreement it installs or enables the `advanced-delegation` plugin. It writes no route list that holds a credential.
-- **Session history.** `automate-me`, `correct`, `no-prose`, `recall`, `reflect`, `show-me-your-work`, and the `eval`, `session-pickup` and `worktree-cleanup` playbooks read the current profile's session history through `session_search`.
-- **Memory and connected sources.** `recall` searches your memory provider, if you run one, and can query connected MCP sources. `reflect` searches the provider and, after you approve, stores facts in it or edits skills in your profile. It lists backlog items for you and files no issue itself.
+- **Session history.** `automate-me`, `recall`, `show-me-your-work`, and the `session-pickup` and `worktree-cleanup` playbooks read the current profile's session history through `session_search`. `reflect` reads the current chat, and the `eval` playbook reads the transcripts of the subagents it started.
+- **Connected sources.** `recall` and `why` can query connected MCP sources. `reflect` edits copies of skills after you approve.
 - **Acting without asking.** `poteto-mode` treats reversible work and external actions such as team chat and ticket updates as allowed, and asks before irreversible writes.
 - **Project code** is run only from sources you trust, otherwise in an isolated container or VM without credentials, or not at all.
-- **Worktree cleanup.** The audit is read-only apart from a `git fetch` of the base branch, and reads pull request states with `origin` or `gh`. Removal takes the exact paths you picked, refuses anything with local files, and never uses `--force`.
+- **Worktree cleanup.** The audit is read-only apart from a `git fetch` of the base branch, and reads pull request states with `origin` or `gh`. Removal takes the exact paths you picked, refuses anything with local files, and never uses `--force`. The same playbook can delete macOS simulators and simulator runtimes, Xcode `DerivedData` and `iOS DeviceSupport`, and package caches (pnpm, uv, brew, yarn). It lists the targets with their sizes, then deletes only the ones you picked.
 - **watch-pr** runs `bun install --frozen-lockfile` in its own folder on first use, then reads pull requests with `gh`.
 - **statechart** needs Java 11 or newer already installed. `mise` downloads `tla2tools.jar`, and Lean when none is found, both pinned by sha256. Lean mode runs the project's code and writes `.lake/`. Lean runs, view modules and Java overrides need `--trusted`.
 - **show-me-your-work** appends to a local TSV decision log.
-- **Git and schedules.** `opening-a-pr`, `babysit`, `autopilot-full`, `autopilot-stack` and `automate-me` push branches or open pull requests. `autopilot-full` force-pushes its own branches with `--force-with-lease`. `autopilot-full` and `shipping` squash-merge pull requests. Some long-run playbooks arm `cronjob` jobs.
+- **Git and schedules.** `opening-a-pr`, `babysit`, `autopilot-full`, `autopilot-stack` and `automate-me` push branches or open pull requests. `autopilot-full` force-pushes its own branches with `--force-with-lease`. `autopilot-full` and `shipping` squash-merge pull requests. Some long-run playbooks arm `cronjob_manage` jobs.
 
 ## Install
 
 pstack needs Hermes 0.22.5 or newer (`requires_hermes` in `plugin.yaml`).
 
-Symlink or copy into your Hermes profile plugins directory:
-
 ```bash
-ln -s /path/to/pstack ~/.hermes/profiles/<profile>/plugins/pstack
-
-# Enable slash commands
-hermes config set skills.external_dirs '["plugins/pstack/skills"]'
+hermes plugins install pstack --enable
 ```
 
-Hermes loads it on next session start.
+Start a new session, then run `/pstack:setup-pstack` to pick models.
 
 ## Automations and harness docs
 
@@ -141,9 +129,9 @@ Hermes loads it on next session start.
 - [`automations/make-bot-ui/`](automations/make-bot-ui/README.md) is a dormant guide for the Cursor Grok Bot product: a page whose buttons wake a bot over a webhook. It is not a Hermes skill and the loader does not register it.
 - [`docs/harness/claude-code.md`](docs/harness/claude-code.md) maps this plugin's Hermes tool names (`delegate_task`, `todo_list`, `skill_view`, `clarify`) to Claude Code names, for running the skills there.
 
-## Upstream coverage
+## Upstream
 
-Every file in the upstream pstack tree has a local counterpart, adapted for Hermes or ported as is (skill scripts, images, the logo). `python3 scripts/check_upstream.py <upstream pstack dir>` checks it. The Hermes port deliberately skips upstream's per-role model slugs and the `# defaults` rule migration, because Hermes runs one `delegation.model` unless the `advanced-delegation` plugin adds model routes, which `pstack:setup-pstack` can configure.
+[`UPSTREAM`](UPSTREAM) holds the upstream commit this port matches. CI runs `scripts/check_drift.py`, which rebuilds every file from that commit with the Hermes mapping and fails on any other difference.
 
 ## Releasing
 
@@ -151,7 +139,7 @@ Bump `version` in `plugin.yaml` in every PR, as CI requires. Nothing else is man
 
 `.github/workflows/release.yml` runs hourly. Once the `plugin.yaml` version on `main` has no GitHub release and `main` has been quiet for 3 hours, it tags that commit, publishes a release with generated notes, and opens (or updates) the `plugin-catalog/pstack.yaml` bump PR on `NousResearch/hermes-agent`. Several merges in one burst produce one release for the latest. To release immediately, use Actions, Release, Run workflow, with `force` checked.
 
-The catalog PR needs a `CATALOG_TOKEN` repository secret: a classic personal access token from Cloeille with the `public_repo` scope. Without it the workflow still tags and releases, and logs a warning. To preview a run, use `DRY_RUN=1 bash scripts/release.sh`.
+The catalog PR needs a `CATALOG_TOKEN` repository secret: a classic personal access token from the repository owner with the `public_repo` scope. Without it the workflow still tags and releases, and logs a warning. To preview a run, use `DRY_RUN=1 bash scripts/release.sh`.
 
 ## License
 

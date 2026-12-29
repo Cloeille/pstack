@@ -11,6 +11,8 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 # Experience First
 
 When implementation convenience conflicts with user delight, choose delight.

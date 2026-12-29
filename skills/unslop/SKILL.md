@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: "Cut AI tells from writing. Apply to all prose surfaces."
+description: "Cut AI tells from any writing."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -11,10 +11,11 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
 
 # Unslop
 
-Edit text to remove AI patterns. Find prose surfaces with `search_files` and `read_file`, scan for the rules below, then rewrite with `patch`. Preserve meaning and match the intended tone.
+Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
@@ -46,5 +47,3 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 31. Use the plain word: "use", not "utilize" or "leverage".
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
-
-After the rules pass, reread the text. If a sentence could appear in a random AI blog post, rewrite it with a specific fact, a number, or a decision. Bland output means the rules were applied mechanically.

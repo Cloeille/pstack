@@ -1,7 +1,7 @@
 ---
 name: sharpen
-description: "Make a prompt deeper, not bigger, then rewrite it."
-version: 0.2.0
+description: "Make a task deeper, not bigger, then rewrite the prompt."
+version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
 platforms: [linux, macos, windows]
@@ -11,6 +11,8 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
 
 1. Say what a top professional in this field would do here that I'm not asking for.
@@ -18,6 +20,6 @@ I want a deeper version of this task, not a bigger one. Before rewriting it, do 
 3. Name the specific methods and tools they would use.
 4. Say what, other than you or me, would show the result is right.
 
-Then rewrite my prompt to ask for exactly that. Return only the rewritten prompt. Do not do the task.
+Then rewrite my prompt to ask for exactly that.
 
 Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option based on what it observed. Leave product or preference choices that no experiment can settle for me to make.

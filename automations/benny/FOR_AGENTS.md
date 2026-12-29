@@ -72,7 +72,7 @@ if the plugin is not installed or any shared dependency does not resolve, stop a
 
 tell me that `.hermes/automations/benny/` and any referenced secret-free configuration must be committed before either cron job is enabled. do not create or update a cron job until i explicitly ask.
 
-for first-time creation, use `hermes cron create` (or the `cronjob` tool) once for triage and once for repro and fix. finish review and approval of the first job before starting the second. hermes cron jobs are time-driven, so triage polls the source channel, or a gateway event or kanban card starts the run, as chosen in setup.
+for first-time creation, use `hermes cron create` (or the `cronjob_manage` tool) once for triage and once for repro and fix. finish review and approval of the first job before starting the second. hermes cron jobs are time-driven, so triage polls the source channel, or a gateway event or kanban card starts the run, as chosen in setup.
 
 paraphrase this intent and the finished configuration into each cron prompt. the triage prompt must read and follow `.hermes/automations/benny/skills/triage-issue-reports/SKILL.md`. the repro prompt must read and follow `.hermes/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`.
 

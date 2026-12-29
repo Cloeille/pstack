@@ -28,6 +28,6 @@ Wait for a configured triage marker from the configured triage identity in this 
 
 Require the configured control-adapter skill before attempting a repro. Reproduce the exact discriminating symptom twice through the real UI. Verify existing pull requests or commits without authoring over them. Attempt a bounded fix only after a confirmed repro and the operational file's fix gate.
 
-The coordinator is the only Slack poster. Every delegate_task brief must forbid `send_message`, `SendSlackMessage`, `chat.postMessage`, and all other Slack writes. Children return findings only.
+The coordinator is the only Slack poster. Every child prompt must forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and all other Slack writes. Children return findings only.
 
 Never post a root message in the source channel.

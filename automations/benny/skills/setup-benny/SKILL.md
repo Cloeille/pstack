@@ -2,14 +2,6 @@
 name: setup-benny
 description: Configure Benny and prepare its triage and repro automations. Use when installing Benny or changing its Slack, tracker, repository, routing, control, model, or budget settings.
 disable-model-invocation: true
-version: 0.1.0
-author: poteto (Hermes adaptation)
-license: MIT
-platforms: [linux, macos, windows]
-metadata:
-  hermes:
-    tags: [automation, benny]
-    related_skills: []
 ---
 
 # Set up Benny
@@ -18,7 +10,7 @@ Benny ships as a dormant automation pack inside pstack. The plugin loader regist
 
 The human enters setup by pointing Hermes at the pack's `FOR_AGENTS.md`. The bootstrap flow copies the whole pack into the target repository, then reads this file directly at `.hermes/automations/benny/skills/setup-benny/SKILL.md`.
 
-Benny needs external configuration and two live Hermes cron jobs (`hermes cron create` or the `cronjob` tool). A Kanban board works instead when the user wants card-driven runs.
+Benny needs external configuration and two live Hermes cron jobs (`hermes cron create` or the `cronjob_manage` tool). A Kanban board works instead when the user wants card-driven runs.
 
 Do not create or update an automation until the user explicitly asks. Never put a secret value in plugin files, prompts, or committed configuration.
 
@@ -39,7 +31,7 @@ Merge the entire source pack into the destination:
 
 If this file is already being read from the target destination, treat the copy as complete and run the same verification before continuing.
 
-Install pstack for the Hermes profile that will run the cron jobs (`hermes plugins install` for this plugin, then enable it). Cron jobs run with that profile's skills, so no per-repository settings file is needed. Skip any `.cursor/settings.json` step from upstream.
+Install pstack for the Hermes profile that will run the cron jobs (`hermes plugins install` for this plugin, then enable it). Cron jobs run with that profile's skills, so no per-repository settings file is needed.
 
 Start a fresh Hermes session on the cron profile. Verify that these shared pstack skills resolve with `skills_list` or `skill_view`:
 
@@ -57,7 +49,7 @@ Do not count a skill loaded earlier in the current session. The check must show 
 
 If the plugin is not installed or any shared dependency does not resolve, stop and explain the failure.
 
-The Benny files are read directly from `.hermes/automations/benny/`. Do not expect its `SKILL.md` files to appear in `skills_list`. To make them skills anyway, copy each skill directory into the profile's skills directory.
+The Benny files are read directly from `.hermes/automations/benny/`. Do not expect its `SKILL.md` files to appear in `skills_list`.
 
 Tell the user that `.hermes/automations/benny/` and any referenced secret-free configuration must be committed before either job is enabled. Do not commit them unless the user asks.
 
@@ -82,7 +74,7 @@ Fill one feature-map section for every user-facing feature the automation may re
 
 Do not edit the copied examples. Pack refreshes may update source-managed files after conflict review, but they must never touch the user-owned copies.
 
-Prefer committed, secret-free files in the target repository when a fresh automation checkout must read them. Otherwise paraphrase the required values into the live prompt. Reference a repository file only after the built-in `/automate` skill confirms that the file is committed in the repository where the automation runs.
+Prefer committed, secret-free files in the target repository when a fresh automation checkout must read them. Otherwise paraphrase the required values into the live prompt. Reference a repository file only after you confirm that the file is committed in the repository where the automation runs.
 
 Use stable repository-relative paths for committed pack and configuration files. Never reference the plugin source directory or a plugin cache path from a live automation.
 
@@ -206,7 +198,7 @@ After the triage job is created and approved, repro and fix job intent:
 
 ### Existing jobs
 
-Validate configuration, routing, control-adapter, and feature-map first. Then update each existing job with `hermes cron edit` or the `cronjob` tool (update action), changing only the prompt path, schedule, workdir, and delivery target. Do not create replacements or duplicates.
+Validate configuration, routing, control-adapter, and feature-map first. Then update each existing job with `hermes cron edit` or the `cronjob_manage` tool (update action), changing only the prompt path, schedule, workdir, and delivery target. Do not create replacements or duplicates.
 
 ### Creation boundary
 

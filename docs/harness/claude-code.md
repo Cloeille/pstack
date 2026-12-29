@@ -15,7 +15,7 @@ The skills in this plugin use Hermes Agent names. In Claude Code, read this file
 | `search_files` | `Grep` and `Glob`. Use `Bash` with `rg` when the session has neither. |
 | `web_search`, `web_extract` | `WebSearch`, `WebFetch` |
 | `session_search` | Read the transcripts named under Paths. Search them with `Grep`. |
-| `cronjob`, `hermes cron` | No equivalent. See Hermes-only features. |
+| `cronjob_manage`, `hermes cron` | No equivalent. See Hermes-only features. |
 
 ## Subagent fields
 
@@ -59,7 +59,7 @@ Claude Code has no `hermes config`. Claude Code loads every `.md` file in `~/.cl
 | `~/.hermes/skills/`, `~/.hermes/profiles/<profile>/skills/`, a project's skills directory | `~/.claude/skills/`, `.claude/skills/` |
 | `~/.hermes/plugins/`, `plugin.yaml` | `~/.claude/plugins/`, `.claude-plugin/plugin.json` |
 | `AGENTS.md` and other always-applied rules | `CLAUDE.md`, or `AGENTS.md` when no `CLAUDE.md` exists. The model rule above is the exception. |
-| `https://github.com/cursor/plugins/blob/main/pstack/<path>` | `<pstack>/<path>` when that file exists. The plugin ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
+| `https://github.com/Cloeille/pstack/blob/main/<path>` | `<pstack>/<path>` when that file exists. The plugin ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
 | Session history from `session_search` | `~/.claude/projects/<slug>/<session>.jsonl`. The slug is the workspace path with each `/` and `.` changed to `-`, so `/Users/you/proj` is `-Users-you-proj`. The newest `.jsonl` directly in that folder is the current session. Its `<session>/subagents/` folder holds subagent transcripts. Read only this workspace's folder. |
 
 ## Hermes-only features
@@ -68,7 +68,7 @@ Claude Code has no Hermes cron jobs, Hermes Kanban, Hermes gateways, or Hermes p
 
 | Hermes | Claude Code |
 | --- | --- |
-| Hermes cron jobs (`hermes cron`, `cronjob`), including the Benny pack in `automations/benny/` | Skip with the line. |
+| Hermes cron jobs (`hermes cron`, `cronjob_manage`), including the Benny pack in `automations/benny/` | Skip with the line. |
 | Hermes Kanban cards | Skip with the line, or keep the card list in your reply. |
 | Hermes gateway messages and Slack delivery targets | Skip with the line. |
 | Hermes profiles (`~/.hermes/profiles/<profile>/`) | Use the workspace and `~/.claude/` paths above. Never read another profile's data. |

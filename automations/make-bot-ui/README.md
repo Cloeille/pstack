@@ -1,10 +1,6 @@
-# Make a bot UI (dormant automation)
+# How to make a bot UI
 
-This is not a registered Hermes skill. The loader does not read `automations/`. It is kept for users of the Cursor Grok Bot product. Hermes users who want a webhook-driven page should build it on `hermes webhook` instead.
-
-## Requirements
-
-This skill depends on the Cursor Grok Bot product, not on Hermes. It needs the bot's `update_state` tool (routines), the `SendToUser` secret-request card, the routine panel in that app, and its `https://api2.cursor.sh/automations/webhook/<id>` webhook endpoint. Hermes has none of these. The Tailscale and local-server parts work anywhere, with `terminal` for the commands.
+This guide is for the Cursor Grok Bot product. Hermes does not load it as a skill.
 
 Build a page the user clicks. A server on this computer POSTs JSON to a webhook routine. The bot wakes with that JSON. Keep the sender key on the server. Do not put the sender key in the browser, in chat, or in this skill.
 

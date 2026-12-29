@@ -1,6 +1,6 @@
 ---
 name: setup-pstack
-description: "Pick the models and reasoning budget pstack delegates use."
+description: "Configure which models pstack uses and at what budget."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -86,7 +86,7 @@ for key, entry in cache.items():
 PY
 ```
 
-Offer models from this list, and use each provider name exactly as printed, such as `custom:bifrost`. When a provider the user wants is missing, or its cache is days old, ask the user to run `hermes model --refresh` in their own terminal. Once the picker loads, they leave it without choosing. Then run the command again. Do not run `hermes model` yourself, because it is an interactive picker that changes the default model. Do not call a provider's API yourself, because that needs a key. Ask the user to paste a slug only for a model the list does not show. Never write a model you have not confirmed. `inherit-parent` is always valid. Without routes, it leaves `delegation.model` empty, so delegates run on the parent chat model. Step 5 says what it means for a route.
+Offer models from this list, and use each provider name exactly as printed, such as `custom:<name>`. When a provider the user wants is missing, or its cache is days old, ask the user to run `hermes model --refresh` in their own terminal. Once the picker loads, they leave it without choosing. Then run the command again. Do not run `hermes model` yourself, because it is an interactive picker that changes the default model. Do not call a provider's API yourself, because that needs a key. Ask the user to paste a slug only for a model the list does not show. Never write a model you have not confirmed. `inherit-parent` is always valid. Without routes, it leaves `delegation.model` empty, so delegates run on the parent chat model. Step 5 says what it means for a route.
 
 ### 3. Offer model routes
 

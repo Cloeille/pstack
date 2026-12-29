@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "Fan out parallel workers via delegate_task, drain, report."
+description: "Fan out N parallel workers, drain them, return one report."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -11,13 +11,9 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 # Swarm
-
-Fan out N parallel `delegate_task` workers, drain them, and return one report.
-
-## When to Use
-
-When a task decomposes into independent slices that can run concurrently: reviewing multiple files, checking multiple services, exploring multiple subsystems, running the same analysis with different parameters, racing alternatives, or running a gauntlet.
 
 ## Start
 
@@ -31,40 +27,24 @@ Open a `todo_list` with one entry per phase before launching anything.
 ## Phase A: Frame
 
 1. State the done predicate and the artifact or report the swarm must return.
-2. Choose the shape:
-   - **Partition**: each worker covers a distinct slice (files, modules, endpoints). No overlap.
-   - **Race**: all workers cover the same brief independently.
-   - **Mix**: some workers partition, some race. Use when part of the work benefits from redundancy.
-   For a race or mixed shape, declare the selection rule before spawning: `first pass`, `rank all`, or `best-of`.
-3. Set N. Match it to the number of slices (partition) or the redundancy you want (race). When the `option` list of `delegate_task` includes `pstack-worker` (set up by `pstack:setup-pstack`), set each worker's `option` to it. For a model race with two or more `pstack-panel-*` routes in the list, give each arm its own panel route, named up front. Otherwise omit `option`. On the default backend, a model race then means changing `delegation.model` between runs. Under `model_map` with fewer than two panel routes, tell the user that a model race is not possible with these routes.
-4. Give each worker its own writable output when it writes, such as its own file or git worktree (`pstack:principle-separate-before-serializing-shared-state`). When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
+2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
+3. Run the workers on the `pstack-worker` option. For a model race, name each arm's `option` up front. Pick each subagent's `option` for the job, per the Subagents section of the **pstack:poteto-mode** skill.
+4. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
 
 ## Phase B: Fan out
 
-Spawn all workers in one `delegate_task` call with multiple tasks. Every brief stands alone and includes:
+Spawn all N workers in one `delegate_task` call.
 
-- **Goal**: what this worker produces
-- **Scope**: exactly what subset it covers (file list, module, endpoint, race arm)
-- **How to verify**: how the worker checks its own work
-- **Report format**: `PASS`, `ISSUES`, or `BLOCKED` with evidence (file paths, output, error messages). A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
+When a worker must start from a non-default branch, name the branch in its brief.
 
-Workers must not depend on each other's output. If a worker drops out, proceed with N-1 and note it.
+Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
+
+If a worker drops out, proceed with N-1 and note it.
 
 ## Phase C: Aggregate
 
-Read the terminal results. Drop a result that does not record the SHAs and method its brief names, and rerun that worker once. After a second miss, record a gap. A gap does not count as a pass.
-
-- **Partition**: every required slice needs a result. A missing slice is a gap.
-- **Race**: apply the selection rule declared up front.
-- Flag every `BLOCKED` worker with what blocked it and whether it matters.
-
-Do not paste raw worker dumps.
+Read the terminal results. Drop a result that does not record the SHAs and method its brief names, and respawn that worker once. After a second miss, record a gap. A gap does not count as a pass. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
 
 ## Phase D: Report
 
-Return one consolidated in-chat report:
-
-- **Summary**: pass or fail, coverage (N/N slices or N workers agreed), and the race rule when used
-- **Table**: worker | slice | status | key finding
-- **Issues**: merged, deduplicated, ordered by severity, one line each
-- **Gaps**: slices with no result, dropouts, and blocked workers
+Return one consolidated in-chat report with a result table, issue one-liners, gaps or dropouts, and the race rule when used.

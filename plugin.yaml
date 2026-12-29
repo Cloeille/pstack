@@ -1,5 +1,5 @@
 name: pstack
-version: "0.7.7"
+version: "0.7.8"
 description: "Poteto's engineering rigor stack. Playbooks, principles, multi-model review."
 author: poteto (adapted by Madeleine)
 requires_hermes: ">=0.22.5"

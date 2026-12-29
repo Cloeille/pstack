@@ -11,6 +11,8 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 # Make Operations Idempotent
 
 Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.

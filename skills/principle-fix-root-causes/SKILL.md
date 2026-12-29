@@ -11,6 +11,8 @@ metadata:
     related_skills: []
 ---
 
+Load this skill only when the user asks for it or another pstack skill names it.
+
 # Fix Root Causes
 
 Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.

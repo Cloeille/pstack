@@ -1,6 +1,6 @@
 ---
 name: correct
-description: "Make repeated agent mistakes in this repo impossible."
+description: "Find repeated agent mistakes and make each one impossible."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -8,12 +8,12 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [engineering, workflow]
-    related_skills: [pstack:principle-fix-root-causes, pstack:principle-encode-lessons-in-structure]
+    related_skills: []
 ---
 
-# Correct
+Load this skill only when the user asks for it or another pstack skill names it.
 
-Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Run only when the operator invokes `/correct` or asks for `pstack:correct`.
+# Correct
 
 The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
 
@@ -21,7 +21,7 @@ Assume every contributor is an agent that sees only the files it opened, copies 
 
 ## Find the mistake classes
 
-First, read recent commits, reverts, review comments, agent instruction files (`AGENTS.md`, `CLAUDE.md`, project skills), and comments that explain workarounds. Use `terminal` for `git log` and `search_files` for the rest. `session_search` shows what the operator corrected in past sessions. Group the mistakes into classes. A class counts once it has happened twice.
+First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
 
 ## Fix each class at the highest level that works
 

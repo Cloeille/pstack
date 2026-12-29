@@ -1,4 +1,4 @@
-name: Check references
+name: Check
 on:
   push:
   pull_request:
@@ -8,6 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_refs.py
+      - run: pip install pyyaml==6.0.2
+      - run: python3 scripts/check_drift.py --upstream-dir "$RUNNER_TEMP/upstream"
+      - run: python3 scripts/check_house.py --upstream-dir "$RUNNER_TEMP/upstream"
+      - run: bash scripts/test_guards.sh "$RUNNER_TEMP/upstream"
   version:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

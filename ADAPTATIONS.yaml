@@ -1,0 +1,912 @@
+# Every difference from upstream that scripts/hermes_mapping.py does not make. Add an entry only for a Hermes reason.
+descriptions:
+  architect: Sketch types, signatures, and module structure before code.
+  arena: Fan out N attempts at one task, pick a base, graft the best.
+  automate-me: Use for 'automate me' or to build a personal -mode skill.
+  benchmark-checklist: Vet benchmark evidence before reporting a result.
+  blast-radius: Find what a change could break elsewhere before it ships.
+  bro: Restate the last message in plain human language.
+  correct: Find repeated agent mistakes and make each one impossible.
+  create-formal-verification-skill: Generate a project-local formal verification skill.
+  create-verification-skill: Generate a project-local skill that drives the real app.
+  deslop: Remove AI-generated code slop and clean up code style.
+  figure-it-out: Design an auditable playbook when no narrower one fits.
+  how: Use to explain how code works, with walkthroughs.
+  in-your-own-words: Restate the user's goals and problem in your own words.
+  interrogate: Use to have adversaries try to break a change or design.
+  ketchup: Catch the user up and list every item waiting on them.
+  ketchup-video: Catch the user up like ketchup, as a short subtitled video.
+  maintain-formal-verification-skill: Resync formal verification with changed code.
+  maintain-verification-skill: Use to resync a project's verification skill with its app.
+  no-comments: Spawn Comment Sicko and fix the accepted findings.
+  no-prose: Turn agent-facing prose into checks and prune the rest.
+  poteto-help: Answer questions about pstack and pick the right skill.
+  poteto-mode: Use when the user asks for poteto-mode or poteto's style.
+  principle-attack-the-premise: Apply when fixes sharing one premise keep failing a gate.
+  principle-boundary-discipline: Apply when placing validation or error handling in code.
+  principle-build-the-lever: 'Apply to non-trivial work: build the tool that does it.'
+  principle-encode-lessons-in-structure: 'Apply when writing the same instruction twice: encode it.'
+  principle-exhaust-the-design-space: Apply when a novel UI or design has no precedent.
+  principle-experience-first: Apply when product, UX, or scope tradeoffs come up.
+  principle-explain-the-number: Apply before you measure, trust, or report a number.
+  principle-fix-root-causes: 'Apply when debugging: trace each symptom to its root.'
+  principle-foundational-thinking: 'Apply before writing logic: pick core types and data first.'
+  principle-guard-the-context-window: Apply when context fills with large outputs or files.
+  principle-laziness-protocol: Apply when refactoring or tempted to add more code.
+  principle-make-operations-idempotent: Apply when designing commands or steps that may rerun.
+  principle-migrate-callers-then-delete-legacy-apis: 'Apply when replacing an internal API: migrate, then delete.'
+  principle-minimize-reader-load: Apply when reviewing code that is hard to read or trace.
+  principle-model-the-domain: Apply when stateful logic branches on scattered conditions.
+  principle-never-block-on-the-human: Apply when tempted to ask permission on reversible work.
+  principle-outcome-oriented-execution: Apply during planned rewrites with explicit phase gates.
+  principle-prove-it-works: Apply after finishing a task, before declaring it done.
+  principle-redesign-from-first-principles: Apply when adding a requirement to an existing design.
+  principle-separate-before-serializing-shared-state: Apply when concurrent actors may write the same state.
+  principle-sequence-verifiable-units: 'Apply to multi-step work: verify each unit before the next.'
+  principle-subtract-before-you-add: 'Apply when adding or refactoring: remove complexity first.'
+  principle-test-behavior-not-implementation: 'Apply when writing or reviewing tests: test behavior.'
+  principle-type-system-discipline: Apply when designing types or reviewing function signatures.
+  recall: Reconstruct your recent working context from chat history.
+  reflect: Mine the transcript for learnings and edit the skills.
+  reframe: Teach the expert words for what the operator is building.
+  sharpen: Make a task deeper, not bigger, then rewrite the prompt.
+  show-me-your-work: Keep a decision trail for long-running or unattended work.
+  statechart: Use to model TLA+ or check a Lean proof as Mermaid.
+  swarm: Fan out N parallel workers, drain them, return one report.
+  tdd: Use only when the user explicitly asks for TDD.
+  teach: Explain a body of work plainly so a person understands it.
+  technical-writing: Use when writing or reviewing docs, readmes, or PR text.
+  typescript-best-practices: Use when reading or editing any .ts or .tsx file.
+  unslop: Cut AI tells from any writing.
+  why: Use for 'why does X work this way' or 'why did we pick Y'.
+files:
+- file: README.md
+  kind: rewritten
+  category: hermes-plumbing
+  reason: Hermes install, usage and disclosures
+  upstream_sha256: d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688
+  sha256: 25085985875c3d74f2a8b50f2e98d936fa1e4e6191e09d10967febb91dd88eca
+- file: docs/harness/claude-code.md
+  kind: rewritten
+  category: hermes-tool
+  reason: Maps Hermes names, not Cursor names, to Claude Code
+  upstream_sha256: 289a9127a3597d7b3fbbe10c40aea4aea3f15cd5361a75be43806a07b96f634f
+  sha256: 91df4fd99c453002bbd16b312c6a5680ba2bd978280c949533897d0fe2f1189d
+- file: skills/setup-pstack/SKILL.md
+  kind: rewritten
+  category: hermes-tool
+  reason: Writes Hermes delegation settings. Hermes has no Cursor model rule
+  upstream_sha256: 9347e6a17d41c92fd9d57e689c63d81defbd63df18dbcd5e9858ab03de5994ea
+  sha256: b33e47bcda3bced9b6e239503913ea293ce5df5c7d36ea65f7eeb50a528a51d8
+- file: automations/benny/README.md
+  kind: rewritten
+  category: hermes-tool
+  reason: Runs on Hermes cron jobs instead of Cursor Automations
+  upstream_sha256: ca3c42cbb7f0bf7068f7407eb355815e6c234d5c2786942f3cbe751a3690024b
+  sha256: d4f40dc4d1e0fa666b7f438226a79550f84aac6aabdbb8878cc4edb818fc50e9
+- file: automations/benny/FOR_AGENTS.md
+  kind: rewritten
+  category: hermes-tool
+  reason: Runs on Hermes cron jobs instead of Cursor Automations
+  upstream_sha256: 17d370bf1d97e12924a5b291fa183f2270c310836c3355617fcc97d65b0b2bd1
+  sha256: 44c42ceb0dbb50b91adbb69ae58150a5b9b83503d75a4af158a58afc80e1c309
+- file: automations/benny/skills/setup-benny/SKILL.md
+  kind: rewritten
+  category: hermes-tool
+  reason: Runs on Hermes cron jobs instead of Cursor Automations
+  upstream_sha256: 1b1298536804eef289718f497a42f48aec135c8f4175b03e5ecfa11075758c59
+  sha256: c2544343aea6883fb9ee06bcd1fddeb0cbb265f0040f5bd17dc00b94a47d434f
+- file: skills/poteto-mode/playbooks/worktree-cleanup.md
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked to protect local files and delete only selected targets
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: 2d4d3dcc9e4ddff4770c5f2a254c7915e6bbed968861cfa0c3c45bd04f99b3a5
+  sha256: 62489a1943468ba2896b8e97bb9d3058ebc9dea7d9367e1027e28e8e16d7f192
+- file: skills/poteto-mode/scripts/worktree-audit.sh
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked to protect local files and delete only selected targets
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: 06be04b38346ded24ce761d373726f98cd9b9737f20ec98214e88b5f08f521b8
+  sha256: ae5da154ca69df730cefbfde6785b48c1bbd3698ca8738724f695820086a6d4a
+- file: skills/statechart/scripts/run.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: fb6ec4a1835a15e6e72df28bb932b8df5a4c04c5de6f9c270fd63ff5cd148dc7
+  sha256: 959201229639d53e245681d46a1e55a01bfb08216f767b7c87f8867db5766ac8
+- file: skills/statechart/scripts/statechart.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: 52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6
+  sha256: 0e4fa14fe5778c8b5e9081bee4ca2acb73dc8ae1cefea9123aa07752708c7f59
+- file: skills/statechart/scripts/test/cli.test.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: 7201a0eece44078a27f85880e2118c69bbfa072fbb9770af1db64442f03970a7
+  sha256: 2ecdab1d630e38819b32c1d9a4b661d6b14d26d85fb4bfd74290dfe07eb6626a
+- file: skills/statechart/scripts/test/corpus.test.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: b280d27ca7c33bb9a8df2fbbd6d59c5b8c41e3ceaad0c7c73fba4ce9af85824b
+  sha256: 2f49cd7bf9a12395eca3d840ad473ee69f78b921eff8137467898f6b006ec2a9
+- file: skills/statechart/scripts/test/differential.test.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: d4d64a7d17b4630616e797f1b184848c2a8b7712777d9982cafee81dc6046a9f
+  sha256: 31cddd129e686616ad845326d69fa92aaebd9e87a6706afbbf85293b38ceffb2
+- file: skills/statechart/scripts/test/java.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: 4fef906fe1dcfdb98dafbd3ecdae1e82589908529ffc11b6bbdcfb8aef505932
+  sha256: 8f8aa4e051c97107489d8b8b0e2ba1990d3279fd32c72d380af05e2f1c37eca1
+- file: skills/statechart/scripts/test/lean-cli.test.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: e5b12c3cbb50cf60f8dc2cc90060d3623922ee39b0599062d63443228391b067
+  sha256: a91013ab21676814403312da8531fd6513d34829c0e5ea365e42d3e4a0669418
+- file: skills/statechart/scripts/test/lean-live.test.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: 22dbeea6bbfb9c1c14e077d6c41af0e978ac61526157725472fb037c304b0121
+  sha256: ac9b7873c49139fe5f48ee42fa577e5210a34e914d7b3f4d4bc823eef647fd69
+- file: skills/statechart/scripts/test/tlc-out.test.ts
+  kind: rewritten
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  upstream_sha256: 8a87d6cf32e7225aa0c8031e61b8a2912d8fbb3847a7ec2cd76e26c14e931478
+  sha256: 865118226c625e40433424c2b85c69fe9cb26764c703ed8bf3b3ff5e5b265ac3
+- file: skills/no-comments/references/comment-sicko.md
+  kind: moved
+  category: hermes-plumbing
+  reason: Hermes plugins cannot register agent types
+  upstream: agents/comment-sicko.md
+- file: skills/poteto-mode/references/poteto-agent.md
+  kind: moved
+  category: hermes-plumbing
+  reason: Hermes plugins cannot register agent types
+  upstream: agents/poteto-agent.md
+- file: automations/make-bot-ui/README.md
+  kind: moved
+  category: catalog-review
+  reason: The review asked for this guide to live outside skills/
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  upstream: skills/make-bot-ui/SKILL.md
+- file: plugin.json
+  kind: removed
+  category: hermes-plumbing
+  reason: Hermes reads plugin.yaml
+- file: .cursor-plugin/plugin.json
+  kind: removed
+  category: hermes-plumbing
+  reason: Hermes reads plugin.yaml
+- file: plugin.yaml
+  kind: port-only
+  category: hermes-plumbing
+  reason: Hermes plugin manifest
+- file: __init__.py
+  kind: port-only
+  category: hermes-plumbing
+  reason: Hermes plugin loader
+- file: UPSTREAM
+  kind: port-only
+  category: hermes-plumbing
+  reason: Pins the upstream commit
+- file: ADAPTATIONS.yaml
+  kind: port-only
+  category: hermes-plumbing
+  reason: This list
+- file: AGENTS.md
+  kind: port-only
+  category: hermes-plumbing
+  reason: Contributor rules for this port
+- file: CLAUDE.md
+  kind: port-only
+  category: hermes-plumbing
+  reason: Points to AGENTS.md
+- file: .github/workflows/check.yml
+  kind: port-only
+  category: hermes-plumbing
+  reason: Runs the checks
+- file: .github/workflows/release.yml
+  kind: port-only
+  category: hermes-plumbing
+  reason: Releases to the Hermes catalog
+- file: scripts/release.sh
+  kind: port-only
+  category: hermes-plumbing
+  reason: Releases to the Hermes catalog
+- file: scripts/check_refs.py
+  kind: port-only
+  category: hermes-plumbing
+  reason: Checks links and Hermes frontmatter
+- file: scripts/check_version.py
+  kind: port-only
+  category: hermes-plumbing
+  reason: Hermes updates only when the version increases
+- file: scripts/check_drift.py
+  kind: port-only
+  category: hermes-plumbing
+  reason: Drift check
+- file: scripts/hermes_mapping.py
+  kind: port-only
+  category: hermes-plumbing
+  reason: Hermes renames
+- file: scripts/check_house.py
+  kind: port-only
+  category: hermes-plumbing
+  reason: House name check
+- file: scripts/test_guards.sh
+  kind: port-only
+  category: hermes-plumbing
+  reason: Tests the drift and house checks
+- file: skills/poteto-mode/scripts/worktree-remove.sh
+  kind: port-only
+  category: catalog-review
+  reason: The review asked to protect local files and delete only selected targets
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  sha256: e82e93826b0ba4e757630dfb99122dea4b95e93f4939d0ed261ff7412ea19911
+- file: skills/poteto-mode/scripts/worktree.test.sh
+  kind: port-only
+  category: catalog-review
+  reason: The review asked to protect local files and delete only selected targets
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  sha256: 083eac17b93a7886815f1059cb85533a79f64faf10db8bf40bdede2103e464f2
+edits:
+- file: skills/arena/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: '3. Pick the runners from the `arena runners` line in `~/.cursor/rules/pstack-models.mdc`, by default `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`. An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn `generalPurpose`. If the Task tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug''s family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent''s `option` per the Subagents section of the **pstack:poteto-mode** skill.'
+  to: 3. Pick the runners from the `pstack-panel-*` names in the `option` list of `delegate_task`, which `/pstack:setup-pstack` writes. Without them, omit `option`, so every runner uses the default delegate model, and keep at least two runners. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive.
+- file: skills/arena/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: 'in one message with `run_in_background: true`, each'
+  to: in one `delegate_task` call, each
+- file: skills/arena/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: one readonly judge from the `arena cross-judge pool` line in `~/.cursor/rules/pstack-models.mdc`, by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the vendor check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so.
+  to: one read-only judge with `delegate_task`. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so pick an `option` whose description names another vendor's model. If there is none, or you do not know the parent's model, say that the vendor check did not run.
+- file: skills/automate-me/SKILL.md
+  category: hermes-tool
+  reason: Hermes keeps chat history behind session_search, not in transcript files
+  from: Locate the active workspace's transcripts before fanning out. The system prompt names the workspace's `agent-transcripts/` directory. Use only that path. Don't glob across `~/.cursor/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects.
+  to: Read past chats with the `session_search` tool. It covers the current Hermes profile. Don't read another profile's sessions. That reads private chats from unrelated projects.
+- file: skills/automate-me/SKILL.md
+  category: hermes-tool
+  reason: Hermes keeps chat history behind session_search, not in transcript files
+  from: reads transcripts from the workspace-scoped path the parent provides
+  to: searches its slice with `session_search`
+- file: skills/automate-me/SKILL.md
+  category: hermes-tool
+  reason: clarify takes at most 4 choices and calls the flag multi_select
+  from: 'with 4-6 options each, `allow_multiple: true`'
+  to: 'with up to 4 options each, `multi_select: true`'
+- file: skills/automate-me/SKILL.md
+  category: hermes-frontmatter
+  reason: Hermes ignores disable-model-invocation
+  from: 'Frontmatter `disable-model-invocation: true` by default. Opt out'
+  to: Say in the body that the skill loads only when the user asks for it. Opt out
+- file: skills/automate-me/SKILL.md
+  category: hermes-tool
+  reason: skill_manage has no benchmark loop
+  from: A `skill_manage`-style test/iterate
+  to: A test/iterate
+- file: skills/how/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: 'one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that'
+  to: one `delegate_task` subagent that
+- file: skills/how/SKILL.md
+  category: hermes-tool
+  reason: delegate_task has no read-only mode
+  from: You have read-only access to the codebase.
+  to: Do not edit files.
+- file: skills/interrogate/SKILL.md
+  category: hermes-tool
+  reason: Hermes has one panel route list
+  from: with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy
+  to: with two changes. Copy
+- file: skills/interrogate/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: ' Spawn each adversary as `generalPurpose`. In place'
+  to: ' In place'
+- file: skills/ketchup/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no /visualize
+  from: a chart or diagram from `/visualize`
+  to: a chart drawn with a script
+- file: skills/ketchup/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no /visualize
+  from: a `/visualize` chart
+  to: a script-drawn chart
+- file: skills/no-comments/SKILL.md
+  category: hermes-tool
+  reason: Hermes plugins cannot register agent types
+  from: 'Spawn `Task` with `subagent_type: "comment-sicko"`.'
+  to: Spawn a `delegate_task` subagent whose brief starts with the text of [`references/comment-sicko.md`](references/comment-sicko.md).
+- file: skills/recall/SKILL.md
+  category: hermes-tool
+  reason: Hermes keeps chat history behind session_search, not in transcript files
+  from: Transcripts live at `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl`, where `<slug>` is the workspace path with the leading slash dropped and each "/" turned into "-" (so `/Users/you/proj` becomes `Users-you-proj`). Every line is one chat message.
+  to: Search past chats with the `session_search` tool. It covers the current Hermes profile.
+- file: skills/recall/SKILL.md
+  category: hermes-tool
+  reason: Hermes keeps chat history behind session_search, not in transcript files
+  from: order candidates by real modification time (`ls -t`) and never by UUID name, grep the topic first and then
+  to: search the topic with `session_search` first, order candidates by recency, and then
+- file: skills/recall/SKILL.md
+  category: hermes-tool
+  reason: Hermes keeps chat history behind session_search, not in transcript files
+  from: citing the chat UUID
+  to: citing the session id
+- file: skills/recall/SKILL.md
+  category: hermes-tool
+  reason: delegate_task has no readonly mode
+  from: per source, in agent mode because readonly strips MCP access, and ask
+  to: per source, and ask
+- file: skills/reflect/SKILL.md
+  category: hermes-plumbing
+  reason: Hermes installs plugins under plugins/
+  from: '`plugins/cache/`'
+  to: '`plugins/`'
+- file: skills/show-me-your-work/SKILL.md
+  category: hermes-tool
+  reason: Hermes keeps chat history behind session_search, not in transcript files
+  from: under the active workspace's `agent-transcripts/` directory (the system prompt names the path). Don't glob across `~/.cursor/projects/*/`. That reads unrelated private chats.
+  to: with the `session_search` tool, scoped to this run's session.
+- file: skills/swarm/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: 3. Pick the worker model from the `swarm workers` line in `~/.cursor/rules/pstack-models.mdc`. If the rule or that line is missing, use `claude-opus-5-5-high-fast`. For `auto` or `inherit-parent`, omit `model` so the workers run on the parent model. If the Task tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message. For a model race, name each arm's model up front.
+  to: 3. Run the workers on the `pstack-worker` option. For a model race, name each arm's `option` up front.
+- file: skills/swarm/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: 'in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user''s computer.'
+  to: in one `delegate_task` call.
+- file: skills/swarm/SKILL.md
+  category: hermes-tool
+  reason: delegate_task has no branch field
+  from: from a non-default pushed branch, pass `cloud_base_branch`.
+  to: from a non-default branch, name the branch in its brief.
+- file: skills/poteto-mode/playbooks/autopilot-full.md
+  category: hermes-tool
+  reason: Hermes subagents run in the session, not on a cloud VM
+  from: Assume the VM dies.
+  to: Assume the subagent dies.
+- file: skills/poteto-mode/playbooks/autopilot-full.md
+  category: hermes-tool
+  reason: Hermes has no shared project store
+  from: in the root agent's store (path in the system prompt)
+  to: in a directory the root names in the brief
+- file: skills/poteto-mode/playbooks/autopilot-full.md
+  category: hermes-tool
+  reason: An agent cannot type /loop. It schedules with cronjob_manage
+  from: arm `/loop 1h` to audit
+  to: arm an hourly `cronjob_manage` job to audit
+- file: skills/poteto-mode/playbooks/shipping.md
+  category: hermes-tool
+  reason: An agent cannot type /loop. It schedules with cronjob_manage
+  from: under `/loop` until
+  to: under a `cronjob_manage` job until
+- file: skills/poteto-mode/playbooks/visual-parity.md
+  category: hermes-tool
+  reason: An agent cannot type /loop
+  from: '`/loop` per component'
+  to: Repeat per component
+- file: skills/poteto-mode/playbooks/eval.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: runs on `claude-opus-5-5-medium-fast`
+  to: runs on the `pstack-worker` option
+- file: skills/poteto-mode/playbooks/eval.md
+  category: hermes-tool
+  reason: delegate_task returns each subagent's transcript path
+  from: Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects.
+  to: Read each candidate's transcript at the path `delegate_task` returned.
+- file: skills/poteto-mode/playbooks/session-pickup.md
+  category: hermes-tool
+  reason: Hermes keeps chat history behind session_search, not in transcript files
+  from: A local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names the path. Do not glob across `~/.cursor/projects/*/`, that crosses workspace boundaries and reads private chats from unrelated projects), a cloud-agent URL, or a pushed branch.
+  to: A past session found with the `session_search` tool, or a pushed branch.
+- file: skills/poteto-mode/worker.md
+  category: catalog-review
+  reason: The review asked for trusted or isolated inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  from: '- The bar in your kickoff'
+  to: '- Before running a repo''s code, tests, install scripts, or a PR''s branch, the source must be trusted by the user: their own repo, or one they named as trusted. Otherwise run it only in an isolated container or VM without credentials, or do not run it and say so. A fork PR counts as untrusted.
+
+    - The bar in your kickoff'
+- file: skills/poteto-mode/SKILL.md
+  category: hermes-tool
+  reason: Hermes loads plugin skills through skill_view
+  from: Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
+  to: Load a bundled skill with `skill_view(name='pstack:<name>')`, and a file of this skill, such as a playbook, with `skill_view(name='pstack:poteto-mode', file_path='playbooks/<title>.md')`. Put this file's absolute path in every subagent brief.
+- file: skills/poteto-mode/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: whether a Task subagent or a Project worker →
+  to: with `delegate_task` →
+- file: skills/poteto-mode/SKILL.md
+  category: hermes-tool
+  reason: Hermes plugins cannot register agent types
+  from: plus this file's absolute path for a `poteto-agent`.
+  to: plus `<path>/references/poteto-agent.md` for a subagent that runs a playbook step.
+- file: skills/poteto-mode/SKILL.md
+  category: catalog-review
+  reason: The review asked for trusted or isolated inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  from: '- A fork you could settle'
+  to: '- Running a repo''s code, tests, install scripts, or a PR''s branch → the source must be trusted by the user: their own repo, or one they named as trusted. Otherwise use an isolated container or VM without credentials, or do not run it and say so. A fork PR counts as untrusted.
+
+    - A fork you could settle'
+- file: skills/poteto-mode/SKILL.md
+  category: hermes-tool
+  reason: Hermes ships these as tools, not as control-ui and control-cli
+  from: '`control-ui` or `control-cli` from `cursor-team-kit`.'
+  to: 'the control skill: the browser tools for a UI, `terminal` for a CLI.'
+- file: skills/poteto-mode/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no built-in babysit skill
+  from: ', not Hermes''s built-in babysit skill'
+  to: ''
+- file: skills/poteto-mode/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: '**Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/pstack:poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+
+
+    **Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role, Project workers included. `/pstack:setup-pstack` writes `~/.cursor/rules/pstack-models.mdc`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `generalPurpose`, because `poteto-agent` defaults to Opus 5.5. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the rule has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/pstack:setup-pstack`.
+
+
+    - Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.
+
+    - Trivial mechanical edits: `claude-opus-5-5-high-fast`.
+
+    - Diverse review and design panels: one runner each on `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`.
+
+
+    **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+
+
+    **Match the model to the job.** Start from the role''s line or default, keep its family, and set the level the job needs. The `/pstack:setup-pstack` budget sets each role''s starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Task tool rejects a slug, never pass it again. Fall back to the role''s line or default, then the calling skill''s fallback, then the closest valid slug of the same family, then omit `model`. Say so.'
+  to: '**Give any subagent you spawn directly inside a playbook step `references/poteto-agent.md` to read.** The chat that receives `/pstack:poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) write their own briefs. Respect them.
+
+
+    **Defaults for every `delegate_task` call.** File pointers not inlined context, and an explicit `option` per role. `/pstack:setup-pstack` writes these options:
+
+
+    - Code and trivial mechanical edits: `pstack-worker`.
+
+    - The hardest changes, prose, and judgment: `pstack-strongest`.
+
+    - Diverse review and design panels: one runner on each `pstack-panel-*`.
+
+
+    Set only a name that the `option` list of `delegate_task` shows. Otherwise omit `option`, and the task runs on the default delegate model. If `delegate_task` says its backend is not installed or is unavailable, no subagent can start, so quote the error and offer `/pstack:setup-pstack`. A subagent can spawn its own only when `delegation.max_spawn_depth` is 2 or more.'
+- file: skills/poteto-mode/references/poteto-agent.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: every Task spawn
+  to: every `delegate_task` spawn
+- file: skills/poteto-mode/references/poteto-agent.md
+  category: hermes-tool
+  reason: Hermes loads plugin skills through skill_view
+  from: With no path, before any other work, search `~/.cursor/plugins/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`. Your skill catalog hides this skill, so a missing catalog entry does not mean pstack is absent. If no such file exists, stop and tell your parent.
+  to: With no path, load it with `skill_view(name='pstack:poteto-mode')`. If that fails, stop and tell your parent.
+- file: skills/statechart/SKILL.md
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  from: SPEC.tla [--config FILE] [--view FILE] [--out DIR]
+  to: SPEC.tla [--config FILE] [--view FILE] [--trusted] [--out DIR]
+- file: skills/statechart/SKILL.md
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  from: The first TLA+ run installs TLC and Java with mise and needs network access.
+  to: 'TLA+ mode needs Java 11 or later: the command uses `JAVA`, else `java` on `PATH`, and never installs it. The first TLA+ run installs `tla2tools.jar` with mise, pinned by sha256, and needs network access, unless `TLA2TOOLS` is set.'
+- file: skills/statechart/SKILL.md
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  from: FILE.lean THEOREM [--view FILE]
+  to: FILE.lean THEOREM --trusted [--view FILE]
+- file: skills/statechart/SKILL.md
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  from: means invalid arguments, a bad
+  to: means invalid arguments, a missing `--trusted`, a bad
+- file: skills/statechart/SKILL.md
+  category: catalog-review
+  reason: The review asked for preinstalled Java and trusted inputs
+  source: https://github.com/NousResearch/hermes-agent/pull/177577#pullrequestreview-6525643174
+  from: '## TLA+ workflow'
+  to: '### Trusted inputs
+
+
+    A Lean run executes the package''s code (`lake` and elaboration), `--view` imports a JavaScript module, and TLC runs Java override classes found beside a TLA+ spec (`.class` files or a `tlc2` folder). All run with your user''s files and credentials. Without `--trusted`, the command exits 2 on a `.lean` input, a `--view`, or a spec folder with such classes, before anything from the input runs.
+
+
+    Pass `--trusted` only for code the user trusts (their own, a repo they named as trusted, or a view you wrote yourself), or inside an isolated container or VM without credentials. Never add `--trusted` on your own for third-party code, such as a fork PR or a downloaded package. Ask the user, or do not run it and say so.
+
+
+    ## TLA+ workflow'
+- file: automations/make-bot-ui/README.md
+  category: catalog-review
+  reason: The review asked for a safe bind, a page token, and a guide Hermes does not load as a skill
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  from: '# How to make a bot UI
+
+    '
+  to: '# How to make a bot UI
+
+
+    This guide is for the Cursor Grok Bot product. Hermes does not load it as a skill.
+
+    '
+- file: automations/make-bot-ui/README.md
+  category: catalog-review
+  reason: The review asked for a safe bind, a page token, and a guide Hermes does not load as a skill
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  from: Bind the server to `0.0.0.0:<port>`, not `127.0.0.1`. Tailscale peers cannot reach a localhost-only bind.
+  to: 'Bind the server to the Tailscale IPv4 address from `tailscale ip -4`, or to `127.0.0.1` and publish it with `tailscale serve`. Never bind to `0.0.0.0`: that exposes the page, and the stored sender key behind it, to every host on the LAN.
+
+
+    Require a random per-page token on every POST:
+
+
+    - Generate it at server start with `secrets.token_urlsafe(32)` (or `openssl rand -hex 32`).
+
+    - Embed it in the served page and send it from the page as an `X-Page-Token` header.
+
+    - The server compares it with `hmac.compare_digest` and answers 403 without calling the webhook when it is missing or wrong.
+
+    - Do not log the token. Hand the tokenized URL only to the user.'
+- file: automations/make-bot-ui/README.md
+  category: catalog-review
+  reason: The review asked for a safe bind, a page token, and a guide Hermes does not load as a skill
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  from: 'and expect HTTP 200.
+
+
+    If the login'
+  to: 'and expect HTTP 200. Probe a POST without the token and expect 403.
+
+
+    If the login'
+- file: skills/poteto-help/SKILL.md
+  category: catalog-review
+  reason: The bot UI guide moved out of skills/
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  from: '[`/make-bot-ui`](../make-bot-ui/SKILL.md)'
+  to: '[the bot UI guide](../../automations/make-bot-ui/README.md)'
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no Custom Modes
+  from: do the work under it, and mention once that a Custom Mode keeps it on.
+  to: and do the work under it.
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: No `~/.cursor/rules/pstack-models.mdc` means
+  to: No `pstack-*` names in the `option` list of `delegate_task` means
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: When the model rule is missing
+  to: When the options are missing
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes install command
+  from: Install with `/add-plugin pstack` in chat, or from Customize in the sidebar.
+  to: Install with `hermes plugins install pstack --enable`.
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: maps a model to each role, and writes a rule. The rule applies to new chats.
+  to: maps a model to each role, and writes the `delegation` settings. They apply to new chats.
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no per-skill invocation flag
+  from: Only `/pstack:setup-pstack` loads from the user's words. The [README]
+  to: The [README]
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no Auto model
+  from: A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model.
+  to: A role set to `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model.
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: This plugin installs in Hermes
+  from: pstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
+  to: In Claude Code, the [Claude Code adapter](../../docs/harness/claude-code.md) maps the Hermes names, and a step that needs a Hermes-only feature is skipped with a one-line note.
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: This plugin runs in Hermes
+  from: spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features,
+  to: spawn Hermes subagents, some with per-role models, and `/loop` is a Hermes command,
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no Custom Modes
+  from: 'Whether `/pstack:poteto-mode` stays on depends on how the user starts it:
+
+
+    - Enter on `/pstack:poteto-mode` attaches the skill to one message. It fades as the chat moves on.
+
+    - Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode. It stays in context every turn until the user exits the mode, and it stays out of casual turns.
+
+    - Hermes''s docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/pstack:poteto-mode`.
+
+
+    Link [Hermes''s skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/pstack:poteto-mode` already uses `poteto-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: "poteto-agent"`.'
+  to: '`/pstack:poteto-mode` loads the skill into the chat once. It fades as the chat moves on, so start each new task with it. Mid-chat, "new task" makes the mode match a fresh playbook.'
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: delegate_task has no cloud agents
+  from: race workers, as cloud agents |
+  to: race workers |
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes ships these as tools, and this port ships deslop
+  from: '- `/pstack:deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.
+
+    - `/loop` and `/create-skill` are Cursor built-ins.'
+  to: '- `/loop` and the `skill_manage` tool are Hermes built-ins.'
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no built-in babysit skill
+  from: can start Hermes's own skill for the same job instead.
+  to: does not load this playbook.
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes plans with /plan
+  from: Hermes's Plan Mode works
+  to: Hermes's `/plan` command works
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no Custom Modes
+  from: '| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode, or start each task with `/pstack:poteto-mode`. |'
+  to: '| The mode stopped applying after a few turns | Start each task with `/pstack:poteto-mode`. |'
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: The rule from `/pstack:setup-pstack` applies
+  to: The settings from `/pstack:setup-pstack` apply
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: Hermes has no per-skill invocation flag
+  from: Only `/pstack:setup-pstack` loads from the user's words. The others load
+  to: Skills load
+- file: skills/poteto-help/SKILL.md
+  category: hermes-tool
+  reason: delegate_task has no cloud agents
+  from: ', or run them as cloud agents, which each get their own machine. |'
+  to: . |
+- file: docs/guide/01-setup.md
+  category: hermes-tool
+  reason: Hermes install command
+  from: 'In a Cursor chat, run:
+
+
+    ```text
+
+    /add-plugin pstack
+
+    ```
+
+
+    Cursor confirms the plugin is installed.
+
+
+    In Claude Code, run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. Claude Code prefixes plugin commands, so each command in this guide takes a `pstack:` prefix there, such as `/pstack:setup-pstack`, which writes its model rule to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.'
+  to: 'In a terminal, run:
+
+
+    ```bash
+
+    hermes plugins install pstack --enable
+
+    ```
+
+
+    In Claude Code, the [Claude Code adapter](../harness/claude-code.md) covers the differences.'
+- file: docs/guide/01-setup.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: It writes `~/.cursor/rules/pstack-models.mdc`, a small rule every pstack skill reads.
+  to: It writes Hermes's `delegation` settings, which every pstack subagent uses.
+- file: docs/guide/01-setup.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: 'The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
+
+
+    You only override what you care about. A role with no line in the rule keeps the skill''s default. To restore a default, delete that role''s line. A rerun of `/pstack:setup-pstack` keeps any role whose model differs from the default. When a default changes, a rule written before the change still pins the old default until you run `/pstack:setup-pstack` again. That run replaces the old defaults it recognizes, tells you which, and keeps your other choices. To drop a pin it does not recognize, delete that role''s line or the file first.
+
+
+    You might be wondering what happens if you use Auto. Set a role to `inherit-parent` or `auto` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. Both values mean the same thing, and neither is a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/pstack:swarm` worker unless a race names a model for each arm.'
+  to: 'One model runs every subagent until you turn on model routes. Routes need the official `advanced-delegation` plugin, and setup asks before it installs or enables it. With routes, `pstack-worker` runs code, `pstack-strongest` runs judgment and prose, and each `pstack-panel-*` route runs one member of a review panel. The budget sets the reasoning level: `large` is `xhigh`, `medium` is `high`, and `small` is `medium`.
+
+
+    Set a role to `inherit-parent` and its subagents run on your chat''s model.'
+- file: docs/guide/01-setup.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: The model rule applies
+  to: The model settings apply
+- file: docs/guide/01-setup.md
+  category: hermes-tool
+  reason: Hermes has no Auto model
+  from: Set a role to `auto` or `inherit-parent`
+  to: Set a role to `inherit-parent`
+- file: docs/guide/01-setup.md
+  category: hermes-tool
+  reason: Hermes routes subagents by delegate_task option, not by model slug or subagent_type
+  from: Shorten a panel list. Each entry runs one subagent.
+  to: Use fewer panel routes. Each route runs one subagent.
+- file: docs/guide/01-setup.md
+  category: hermes-tool
+  reason: Hermes has no Custom Modes
+  from: To keep `/pstack:poteto-mode` on for the whole chat, pick it from the `/` menu with Option+Enter (Mac) or Alt+Enter (Windows) instead of Enter. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which stays in context on every turn until you exit it. Custom Modes are available in the Agents Window and the CLI. Plain Enter attaches the skill to one message, and it fades as the chat moves on.
+  to: '`/pstack:poteto-mode` loads the skill into the chat once, and it fades as the chat moves on, so start each new task with it.'
+- file: docs/guide/02-poteto-mode.md
+  category: hermes-tool
+  reason: Hermes has no Custom Modes
+  from: holds the structure, and a Custom Mode keeps `/pstack:poteto-mode` in context on every turn. [Set up pstack](./01-setup.md#run-your-first-task) shows how to start one.
+  to: holds the structure.
+- file: docs/guide/02-poteto-mode.md
+  category: hermes-tool
+  reason: delegate_task has no cloud agents
+  from: '## Give parallel work its own machine'
+  to: '## Give parallel work its own worktree'
+- file: docs/guide/02-poteto-mode.md
+  category: hermes-tool
+  reason: delegate_task has no cloud agents
+  from: ' The cleanest isolation is a [cloud subagent](https://cursor.com/docs/subagents#cloud-subagents). Each one gets its own VM and branch, so it can install dependencies, run your app, and record video of the result without touching your machine. Type `/in-cloud` before the task, or ask the parent chat to hand work to cloud subagents.
+
+
+    When the work has to stay local, ask'
+  to: ' Ask'
+- file: docs/guide/05-build-and-clean.md
+  category: hermes-tool
+  reason: This port ships deslop
+  from: ' `/pstack:deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don''t have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.'
+  to: ' `/pstack:deslop` removes narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.'
+- file: docs/guide/07-overnight.md
+  category: hermes-tool
+  reason: delegate_task has no cloud agents
+  from: an isolated worktree or cloud agent,
+  to: an isolated worktree,
+- file: docs/guide/07-overnight.md
+  category: hermes-tool
+  reason: This plugin runs in Hermes
+  from: restart Cursor.
+  to: restart Hermes.
+- file: docs/guide/07-overnight.md
+  category: hermes-tool
+  reason: Hermes has no Cursor Projects
+  from: A [Cursor Project](https://cursor.com/blog/projects) gives one coordinator agent a persistent thread. The coordinator doesn't write code. It directs subagents, which run in the cloud by default, so the work continues when your laptop is closed. Start your prompts to the coordinator with `/pstack:poteto-mode`, and the subagents it spawns follow the playbooks.
+  to: For a body of work that needs more than one agent, keep one chat as the coordinator. The coordinator doesn't write code. It directs `delegate_task` subagents. Start your prompts to the coordinator with `/pstack:poteto-mode`, and the subagents it spawns follow the playbooks.
+- file: docs/guide/07-overnight.md
+  category: hermes-tool
+  reason: Hermes has no Cursor Projects
+  from: '- Give each body of work its own Project, such as a feature, a migration, a perf push, or a tech-debt cleanup. Several can run side by side.
+
+    - Drag related chats into the Project, finished ones included. They become context for every agent in it.
+
+    '
+  to: '- Give each body of work its own coordinator chat, such as a feature, a migration, a perf push, or a tech-debt cleanup. Several can run side by side.
+
+    '
+- file: docs/guide/07-overnight.md
+  category: hermes-tool
+  reason: Hermes has no Cursor Projects
+  from: One prompt can carry a whole Project,
+  to: One prompt can carry the whole body of work,
+- file: docs/guide/07-overnight.md
+  category: hermes-tool
+  reason: Hermes schedules with cron jobs
+  from: A scheduled or event-driven automation removes
+  to: A Hermes cron job removes
+- file: docs/guide/07-overnight.md
+  category: hermes-tool
+  reason: Hermes schedules with cron jobs
+  from: One automation triages each report.
+  to: One cron job triages each report.
+- file: docs/guide/09-make-it-yours.md
+  category: catalog-review
+  reason: The bot UI guide moved out of skills/
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  from: '## Build a bot UI with `/make-bot-ui`'
+  to: '## Build a bot UI'
+- file: docs/guide/09-make-it-yours.md
+  category: catalog-review
+  reason: The bot UI guide moved out of skills/
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  from: One situational skill is for Grok Bot users. [`/make-bot-ui`](../../skills/make-bot-ui/SKILL.md) builds
+  to: One guide is for Grok Bot users. [Make a bot UI](../../automations/make-bot-ui/README.md) builds
+- file: docs/guide/09-make-it-yours.md
+  category: catalog-review
+  reason: The bot UI guide moved out of skills/
+  source: https://github.com/NousResearch/hermes-agent/pull/162049#pullrequestreview-6153465717
+  from: The skill also covers
+  to: The guide also covers
+- file: docs/guide/10-recipes-and-pitfalls.md
+  category: hermes-tool
+  reason: delegate_task has no cloud agents
+  from: Run them as cloud agents, or say "own worktree per attempt".
+  to: Say "own worktree per attempt".
+- file: automations/benny/skills/reproduce-and-fix-issues/SKILL.md
+  category: hermes-tool
+  reason: Hermes reaches Slack through its tools
+  from: configured Cursor Slack actions
+  to: configured Slack tools
+- file: automations/benny/templates/reproduce-automation-prompt.md
+  category: hermes-tool
+  reason: Hermes schedules with cron jobs
+  from: a built-in `automate` draft after `automate` confirms
+  to: a Hermes cron job prompt after setup confirms
+- file: automations/benny/templates/triage-automation-prompt.md
+  category: hermes-tool
+  reason: Hermes schedules with cron jobs
+  from: a built-in `automate` draft after `automate` confirms
+  to: a Hermes cron job prompt after setup confirms
+- file: automations/benny/templates/configuration.example.yaml
+  category: hermes-tool
+  reason: Hermes reaches Slack through its tools
+  from: prefer_cursor_actions
+  to: prefer_configured_slack_tools
+- file: automations/benny/templates/configuration.example.yaml
+  category: hermes-tool
+  reason: Hermes project directory
+  from: '".cursor/benny/routing.md"'
+  to: '".hermes/benny/routing.md"'
+- file: automations/benny/templates/configuration.example.yaml
+  category: hermes-tool
+  reason: Hermes project directory
+  from: '".cursor/benny/feature-map.md"'
+  to: '".hermes/benny/feature-map.md"'
+- file: .gitignore
+  category: hermes-plumbing
+  reason: The Hermes plugin loader and checks are Python
+  from: '*.log
+
+    '
+  to: '*.log
+
+    __pycache__/
+
+    '
+- file: docs/guide/05-build-and-clean.md
+  category: hermes-tool
+  reason: Hermes plugins cannot register agent types
+  from: ../../agents/comment-sicko.md
+  to: ../../skills/no-comments/references/comment-sicko.md
+- file: docs/guide/10-recipes-and-pitfalls.md
+  category: hermes-tool
+  reason: Hermes has no Auto model
+  from: '- **Treating `auto` as a model slug.** `auto` and `inherit-parent` mean "omit the model field so the subagent inherits the parent chat model." [Setup](./01-setup.md) covers the roles.'
+  to: '- **Treating `inherit-parent` as a model slug.** `inherit-parent` means "run the subagent on the parent chat model." [Setup](./01-setup.md) covers the roles.'

@@ -1,6 +1,6 @@
 ---
 name: ketchup
-description: "Catch the user up and list every call waiting on them."
+description: "Catch the user up and list every item waiting on them."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -8,16 +8,16 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [engineering, workflow]
-    related_skills: [pstack:bro, pstack:ketchup-video]
+    related_skills: []
 ---
+
+Load this skill only when the user asks for it or another pstack skill names it.
 
 # Ketchup
 
-Run only when the operator invokes `/ketchup` or asks for `pstack:ketchup`.
+Catch the user up on what changed in this chat since the last message they wrote before `/pstack:ketchup`, and help them understand each change, not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications and subagent results are not their messages. Assume the user remembers their last message and nothing after it.
 
-Catch the user up on what changed in this chat since the last message they wrote before `/ketchup`, and help them understand each change, not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications and `delegate_task` results are not their messages. Assume the user remembers their last message and nothing after it.
-
-Use the voice of `pstack:bro`, not its task: plain words, short sentences, no jargon, like one person catching up another. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Call each PR, branch, or agent by a name the user would know, not by a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
+Use [`/pstack:bro`](../bro/SKILL.md)'s voice, not its task: plain words, short sentences, no jargon, like one person catching up another. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Call each PR, branch, or agent by a name the user would know, not by a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
 
 ## Gather what changed
 
@@ -43,7 +43,7 @@ For a call between options, give every option the work weighed, each with what i
 
 ## Visuals
 
-A visual is a picture: a screenshot, a video, a Mermaid diagram, a chart drawn with a script (matplotlib or similar, run with `terminal`), or a generated image. A Markdown table is not a visual, even with before and after columns.
+A visual is a picture: a screenshot, a video, a Mermaid diagram, a chart drawn with a script, or a generated image. A Markdown table is not a visual, even with before and after columns.
 
 When something is easier to grasp as a picture than as sentences, draw it: how a design or system works, a PR stack or dependency chain with each PR's state, a before and after of a fix, or options side by side. Never draw a status list, a list of action items, or boxes with nothing connecting them. Never give a fact twice, in text or across visuals.
 

@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Use when writing or editing technical docs or READMEs."
+description: "Use when writing or reviewing docs, readmes, or PR text."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -10,6 +10,8 @@ metadata:
     tags: [engineering, workflow]
     related_skills: []
 ---
+
+Load this skill only when the user asks for it or another pstack skill names it.
 
 # Technical writing
 
@@ -71,7 +73,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 ## Voice and repo specifics
 
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
+- Apply the **pstack:unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

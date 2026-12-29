@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: "Teach the expert words for what you are building."
+description: "Teach the expert words for what the operator is building."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -8,12 +8,12 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [engineering, workflow]
-    related_skills: [pstack:sharpen]
+    related_skills: []
 ---
 
-Teach the operator the expert words for what they are building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Run only when the operator invokes `/reframe` or asks for `pstack:reframe`.
+Load this skill only when the user asks for it or another pstack skill names it.
 
-Start from their own files, code and description, not a summary. Read them with `read_file` and `search_files`.
+Teach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.
 
 If their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.
 
@@ -22,4 +22,4 @@ If their description could name more than one problem, first list the two or thr
 3. Name what they didn't mention but should care about.
 4. Rewrite their description with the new words.
 
-Open every link with `web_extract` and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
+Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.

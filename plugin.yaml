@@ -1,5 +1,5 @@
 name: pstack
-version: "0.7.7"
-description: "Poteto's engineering rigor stack. Playbooks, principles, multi-model review."
-author: poteto (adapted by Madeleine)
+version: "0.8.0"
+description: "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence."
+author: Lauren Tan
 requires_hermes: ">=0.22.5"

@@ -7,13 +7,13 @@ license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [verification, tla, lean, mermaid]
-    related_skills: [pstack:create-formal-verification-skill, pstack:architect]
+    tags: [engineering, workflow]
+    related_skills: []
 ---
 
-# Statechart
+Load this skill only when the user asks for it or another pstack skill names it.
 
-Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for `/statechart`. `<skill dir>` below is the folder that holds this SKILL.md, shown in the `skill_view` result. Run every command with `terminal`.
+# Statechart
 
 Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the operator's words.
 
@@ -141,7 +141,7 @@ Show `chart.mmd` for TLA+, or `lemmas.mmd` first with `proof.mmd` as an optional
 
 For TLA+, the chart budget is 500 states counted by TLC on the config as written. Above 500 states, the command draws only bug paths and writes no `chart.mmd` when no rule breaks. It still checks each rule, and `report.md` gives the state count and each bug path. Shrink the model to draw the whole graph.
 
-Render charts with Pele per `<skill dir>/references/render.md` when the operator asks for an image or a chart is too large to read as text. Do not use another renderer unless the operator asks for it.
+Render charts with Pele per `references/render.md` when the operator asks for an image or a chart is too large to read as text. Do not use another renderer unless the operator asks for it.
 
 ## Hand off
 

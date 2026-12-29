@@ -1,6 +1,6 @@
 ---
 name: bro
-description: "Use to restate your last message in plain human words."
+description: "Restate the last message in plain human language."
 version: 0.1.0
 author: poteto (Hermes adaptation)
 license: MIT
@@ -10,5 +10,7 @@ metadata:
     tags: [engineering, workflow]
     related_skills: []
 ---
+
+Load this skill only when the user asks for it or another pstack skill names it.
 
 Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject broken markdown links, skill references, playbook references, Cursor leftovers, and prose drift."""
+"""Reject broken markdown links, skill references, playbook references, and Cursor leftovers."""
 from pathlib import Path
 import importlib.util, re, sys
 
@@ -38,8 +38,9 @@ for name, path, description in ctx.registered:
 if {n for n, _, _ in ctx.registered} != SKILLS:
     errors.append("__init__.py: registered skills differ from skills/ directories")
 
+# Hermes reads a project's .cursor/rules, so `.cursor/rules/**` stays.
 CURSOR_LEFTOVERS = re.compile(
-    r"\.cursor/|~/\.cursor|pstack-models\.mdc|AskQuestion|subagent_type"
+    r"\.cursor/(?!rules/\*\*)|~/\.cursor|pstack-models\.mdc|AskQuestion|subagent_type"
     r"|\bTask tool\b|\bTask\(|`Read`|`Grep`|`Glob`|`Shell`|StrReplace"
     r"|agent-transcripts|orch\.ts|Hermes session history/"
     r"|environment: \"cloud\"|cursor-team-kit|control-ui|control-cli|orch ledger|cloud agent"
@@ -62,15 +63,13 @@ for path in files:
         if not (ROOT / "skills/poteto-mode/playbooks" / name).exists():
             errors.append(f"{path.relative_to(ROOT)}: missing playbook {name}")
     if path.is_relative_to(ROOT / "skills") or path.is_relative_to(ROOT / "docs"):
-        if "—" in text:
-            errors.append(f"{path.relative_to(ROOT)}: em dash")
         for lineno, line in enumerate(text.splitlines(), 1):
             if "github.com/cursor/plugins" in line or path.is_relative_to(ROOT / "docs/harness"):
                 continue
             m = CURSOR_LEFTOVERS.search(line)
             if m:
                 errors.append(f"{path.relative_to(ROOT)}:{lineno}: Cursor leftover {m.group(0)!r}")
-    if path.name == "SKILL.md":
+    if path.name == "SKILL.md" and path.is_relative_to(ROOT / "skills"):
         head = text.split("---", 2)[1] if text.startswith("---") else ""
         for field in ("name:", "description:", "version:", "author:", "license:", "platforms:", "metadata:", "hermes:", "tags:", "related_skills:"):
             if field not in head: errors.append(f"{path.relative_to(ROOT)}: missing frontmatter {field}")

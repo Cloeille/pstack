@@ -1,19 +1,19 @@
 ---
 name: deslop
-description: Remove AI-generated code slop from a diff before committing.
-version: 1.0.0
-author: Cursor team kit (Cursor), ported for Hermes
+description: "Remove AI-generated code slop and clean up code style."
+version: 0.1.0
+author: Cursor (Hermes adaptation)
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [cleanup, code quality]
-    related_skills: [pstack:unslop]
+    tags: [engineering, workflow]
+    related_skills: []
 ---
 
 # Remove AI code slop
 
-Check the diff against main and remove AI-generated slop introduced in the branch. Get the diff with `terminal` (`git diff main...HEAD`), make the edits with `patch`.
+Check the diff against main and remove AI-generated slop introduced in the branch.
 
 ## Focus Areas
 
@@ -28,5 +28,3 @@ Check the diff against main and remove AI-generated slop introduced in the branc
 - Keep behavior unchanged unless fixing a clear bug.
 - Prefer minimal, focused edits over broad rewrites.
 - Keep the final summary concise (1-3 sentences).
-
-`pstack:unslop` does the same job for prose. This skill is for code.
